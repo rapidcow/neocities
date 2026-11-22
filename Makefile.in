@@ -31,7 +31,7 @@ ${b}/robots.txt \
 	${a}/${.TARGET}
 	cd -- ${A:Q} && cp -- ${a:Q}/${.IMPSRC:Q} ${B:Q}/${b:Q}/${.TARGET:Q}
 
-${b}/vendor/oldschool-pc-fonts/Web437_IBM_VGA_8x16.woff:
+${b}/vendor/oldschool-pc-fonts/Web437_IBM_VGA_8x16.woff: JUST:${a}/${.TARGET}
 	cd -- ${A:Q} && cp -- ${a:Q}/${.IMPSRC:Q} ${B:Q}/${b:Q}/${.TARGET:Q}
 
 ${b}/archive/site/2024-11-09.patch: ${a}
