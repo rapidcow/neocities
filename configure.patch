@@ -1,26 +1,32 @@
---- configure.new	2026-11-22 12:47:29
-+++ configure	2026-11-22 12:47:29
-@@ -17,6 +17,10 @@
- use FindBin;
+--- configure.new	2026-12-02 20:50:52
++++ configure	2026-12-02 20:52:10
+@@ -16,6 +16,10 @@
+ use File::Spec;
  use Getopt::Long qw( GetOptions );
  
 +use lib './lib';
 +use lib './ext/Algo-BSearch/lib';
 +use lib './ext/IPC-Unix/lib';
 +
- # siteconf 0.03 does not support Unicode-less
- # GenGenLib.pm, so this is a hard requirement.
- use RdKw::WwW::GenGenLib 0.0100 qw( read_make write_make );
-@@ -163,9 +167,9 @@
- 	[ '-DF', N__('Manifest, from current directory'), sub { $Dd{F} } ],
- 	[ '-De', N__('Directory marker'), sub { $Dd{e} } ],
- 	[ '-Dclean', N__('Clean rule template'), sub { $Dd{clean} } ],
--	[ "-Dinc", "", sub { $Dd{inc} } ],
--	[ "-Dperl5opt", "", sub { $Dd{perl5opt} } ],
--	[ "-Dtem", "", sub { $Dd{tem} } ],
-+	[ "-Dinc", "Include directory", sub { $Dd{inc} } ],
-+	[ "-Dperl5opt", "Perl interpreter flags", sub { $Dd{perl5opt} } ],
-+	[ "-Dtem", "Template directory", sub { $Dd{tem} } ],
+ sub status { $! = 0; $? = shift; @_; }
+ 
+ # Bootstrap code.
+@@ -205,10 +209,14 @@
+ 		sub { ('%#Q', $Dd{F}); } ],
+ 	[ '-De', N__('Directory marker'),
+ 		sub { ('%#Q', $Dd{e}); } ],
+-	[ "-Dclean", "", sub { defined $Dd{clean} ? ('%#Q', $Dd{clean}) : (); } ],
+-	[ "-Dinc", "", sub { defined $Dd{inc} ? ('%#Q', $Dd{inc}) : (); } ],
+-	[ "-Dperl5opt", "", sub { defined $Dd{perl5opt} ? ('%#Q', $Dd{perl5opt}) : (); } ],
+-	[ "-Dtem", "", sub { defined $Dd{tem} ? ('%#Q', $Dd{tem}) : (); } ],
++	[ "-Dclean", "Include directory",
++		sub { defined $Dd{clean} ? ('%#Q', $Dd{clean}) : (); } ],
++	[ "-Dinc", "Include directory",
++		sub { defined $Dd{inc} ? ('%#Q', $Dd{inc}) : (); } ],
++	[ "-Dperl5opt", "Perl interpreter flags",
++		sub { defined $Dd{perl5opt} ? ('%#Q', $Dd{perl5opt}) : (); } ],
++	[ "-Dtem", "Template directory",
++		sub { defined $Dd{tem} ? ('%#Q', $Dd{tem}) : (); } ],
  );
  our @OPTHELP = (
- 	[ "-Obase_url", N__("Host-relative base URL"), sub { $Od{base_url} } ],
+ 	[ "-Obase_url", "", sub { defined $Od{base_url} ? ('%#Q', $Od{base_url}) : (); } ],
