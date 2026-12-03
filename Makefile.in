@@ -17,8 +17,8 @@ ${b}/vendor/oldschool-pc-fonts/index.html \
 		trap 'rm -f -- "$${file}.tmp" "$${file}"' 0; \
 		trap 'exit 1' HUP INT PIPE TERM; \
 		cd -- ${A:Q} && \
-		${^X} ${perl5opt} render -B ${B:Q} -b ${b:Q} -- ${.TARGET:Q} \
-		> "$${file}.tmp" && \
+		${^X} ${perl5opt} render -B ${B:Q} -b ${b:Q} \
+		-- ${.IMPSRC:Q} > "$${file}.tmp" && \
 		mv -f -- "$${file}.tmp" "$${file}" && \
 		trap - 0
 
