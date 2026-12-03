@@ -2,7 +2,7 @@
 #
 # configure -- written by `siteconf -i' version 0.03_00.
 #
-# options: -Sa=site -Sb=public '-Dclean=&' -Dinc=include -Dtem=template -Obase_url=/ -Osite_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib'
+# options: -Sa=site -Sb=public '-Dclean=&' -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib'
 #
 
 use utf8;
@@ -184,8 +184,8 @@ our %Dd = (
 	tem => "template",
 );
 our %Od = (
-	base_url => "/",
-	site_url => "https://rapidcow.neocities.org/",
+	"www/base_url" => "/",
+	"www/site_url" => "https://rapidcow.neocities.org/",
 );
 our %DK = ();
 our %OK = ();
@@ -219,8 +219,8 @@ our @VARHELP = (
 		sub { defined $Dd{tem} ? ('%#Q', $Dd{tem}) : (); } ],
 );
 our @OPTHELP = (
-	[ "-Obase_url", "", sub { defined $Od{base_url} ? ('%#Q', $Od{base_url}) : (); } ],
-	[ "-Osite_url", "", sub { defined $Od{site_url} ? ('%#Q', $Od{site_url}) : (); } ],
+	[ "-Owww.base_url", "", sub { defined $Od{"www/base_url"} ? ('%#Q', $Od{"www/base_url"}) : (); } ],
+	[ "-Owww.site_url", "", sub { defined $Od{"www/site_url"} ? ('%#Q', $Od{"www/site_url"}) : (); } ],
 );
 our @FLAGHELP = (
 	[ '-C', N__("Code set overrides (see I18N::CodeSets)") ],

@@ -11,7 +11,7 @@ use Template::Exception;
 use File::Spec;
 use Getopt::Std;
 use RdKw::WwW::GenGenLib 0.0002 qw(
-	read_deps load_state
+	read_deps load_vars load_opts
 	norm_dep subs_dep uproot );
 use RdKw::WwW::GenLib 0.0203 qw(relapath);
 use Digest::SHA;
@@ -45,10 +45,10 @@ sub pipe_head {
 # such a variable is said to be.... "present"
 sub gift { (defined $_[0] && length $_[0]) }
 
-my %S = load_state($B);
-my ($D, $O) = @S{qw( config option )};
-gift (my $BASE_URL = $O->{base_url}) or die "error: missing \$O->{base_url} from MY/option.mk\n";
-gift (my $SITE_URL = $O->{site_url}) or die "error: missing \$O->{site_url} from MY/option.mk\n";
+my $D = { load_vars($B, pick => qw(A a B b c)) };
+my $O = { load_opts($B, pick => qw(www/base_url www/site_url)) };
+gift (my $BASE_URL = $O->{'www/base_url'}) or die "error: missing base_url from MY/option.mk\n";
+gift (my $SITE_URL = $O->{'www/site_url'}) or die "error: missing site_url from MY/option.mk\n";
 my @include = map {
 	defined (my $Dv = $D->{$_})
 		or die "error: missing \$D->{$_} from MY/config.mk\n";

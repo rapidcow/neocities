@@ -1,5 +1,5 @@
---- configure.new	2026-12-02 20:50:52
-+++ configure	2026-12-02 20:52:10
+--- configure.new	2026-12-02 20:56:37
++++ configure	2026-12-02 20:56:37
 @@ -16,6 +16,10 @@
  use File::Spec;
  use Getopt::Long qw( GetOptions );
@@ -29,4 +29,4 @@
 +		sub { defined $Dd{tem} ? ('%#Q', $Dd{tem}) : (); } ],
  );
  our @OPTHELP = (
- 	[ "-Obase_url", "", sub { defined $Od{base_url} ? ('%#Q', $Od{base_url}) : (); } ],
+ 	[ "-Owww.base_url", "", sub { defined $Od{"www/base_url"} ? ('%#Q', $Od{"www/base_url"}) : (); } ],
