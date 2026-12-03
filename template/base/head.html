@@ -26,8 +26,8 @@
 [%# climb up - we'll just fall straight back to the root. #-%]
 [% IF location -%]
   <link rel="stylesheet" type="text/css" href="[% locate('base.css') | xml %]?v=[% get_version('${B}/${b}/base.css') %]">
-[%- ELSE -%]
+[% ELSE -%]
   <link rel="stylesheet" type="text/css" href="[% locate('/base.css') | xml %]?v=[% get_version('${B}/${b}/base.css') %]">
-[%- END -%]
+[% END -%]
 [% content -%]
 </head>
