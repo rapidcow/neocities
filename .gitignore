@@ -13,6 +13,13 @@ node_modules
 *.new
 MY/
 Makefile.inc
+all
+clean
+*.do
+.redo/
+dodo.py
+.doit.db.db
+*.py[cod]
 
 # maintenance checkout
 main/
