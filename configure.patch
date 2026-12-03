@@ -1,5 +1,5 @@
---- configure.new	2026-12-02 20:56:37
-+++ configure	2026-12-02 20:56:37
+--- configure.new	2026-12-03 01:36:29.304052000 -0600
++++ configure	2026-12-03 01:36:29.323545000 -0600
 @@ -16,6 +16,10 @@
  use File::Spec;
  use Getopt::Long qw( GetOptions );
