@@ -1,0 +1,93 @@
+i messed up a paste
+
+(this is NOT for retroactively reinforcing
+the TeX/old-ish `...' quotes on old merges!
+as much as i'd like to do that i don't think
+that is necessary. :,)
+
+$ ~/tree/utils/diff-range rpi/master@{1} 58 rpi/master
+ORIG = ab77f929403a1b880f46171cd53ee7268a2919b4 (rpi/master@{1})
+HEAD = d757aaf8b76dc568a8b8678266bddff87cbb02a8 (rpi/master)
+ 0:  ab77f92 =  0:  d757aaf Merge branch `master' of macmini:my/site/neocities
+ 1:  83aefba =  1:  2356585 cpanfile for http preview
+ 2:  750a0ae =  2:  90679f0 completely unnecessary patch :,)
+ 3:  81231d1 =  3:  6ef9d1a Fix indent
+ 4:  8b26abd =  4:  65e3301 common gitignores
+ 5:  06cbce4 =  5:  8efa038 keep the traiilng newline on inserted base.css blocks
+ 6:  e2429b5 =  6:  df8226e the link is broken; there are no goods, only links!
+ 7:  9884c50 =  7:  9a1b6f1 call by the new signature
+ 8:  d5261ef =  8:  0ffbab2 let's use ${.TARGET} responsibly
+ 9:  087bff0 =  9:  7cf77b7 help this guy out
+10:  674aa74 = 10:  71fdd93 we also need tem, right....
+11:  af7e1de = 11:  62509ed pick wants an array ref
+12:  44503ad = 12:  d3dbaaf JUST-need intermediate files
+13:  c6176bc = 13:  980fca3 use %O namespace
+14:  22ff212 = 14:  837051b screw it, i'll upgrade neocities first
+15:  ba7c373 = 15:  b3c4039 Don't follow binary files
+16:  7e58684 = 16:  d8bfe13 reconf
+17:  2d50d27 = 17:  ecdb859 Merge branch 'master' of rpi-4b:~ethan/my/website/neocities
+18:  0037c4e = 18:  9bbe6aa space
+19:  48a2e20 = 19:  ed37c67 upgrade the upgrade
+20:  1d0a41f = 20:  45ca720 update the phrasing of this:
+21:  bab15d4 = 21:  8396d81 Actually upgrade
+22:  33b73bc = 22:  1b6e8b0 README update
+23:  76df835 = 23:  a3d6e24 now you can actually be a core rule
+24:  6634e7a = 24:  c137840 upgrade ./configure
+25:  4f9bc75 = 25:  291e43a revert sloppy code
+26:  b72f9f1 = 26:  e14ae09 Merge branch 'master' of macmini:my/site/neocities
+27:  7ab5f78 = 27:  1ad4eee revert hange
+28:  1a75fa4 = 28:  f0c4c33 stage change
+29:  cfda47a = 29:  11b2f93 Merge branch 'master' of macmini:my/site/neocities (-X ours)
+30:  4b39b0c = 30:  444cae7 atomic writes
+31:  17052b1 = 31:  91f7e10 oh and i also changed this one
+32:  642ad73 = 32:  a137d4d restore undeclare dep
+33:  8914bab = 33:  1b0b92e change message so the parenthetical is clearer
+34:  581490e = 34:  fbf7d7a Use our checker
+35:  1738c84 = 35:  cbc05e4 upgrade neocities to the (actual) sconf 0.03
+36:  507ce19 = 36:  f84a30f cool prefixes
+37:  1fe7081 = 37:  ea1a614 Use gengenlib's Provider
+38:  411e0de = 38:  9f0870f not called Template Toolkit
+39:  de28ddc = 39:  563c8c0 upgrade!
+40:  a1a8dc6 = 40:  e129cf4 punct fix
+41:  c3cba6e = 41:  e34739f location needs some PP & use it for something!
+42:  bc5b33e = 42:  2fd9e67 pin our versions
+43:  54996ac = 43:  1996eea upgrade render to use newer logic
+44:  8af9422 = 44:  3318772 upgrade????
+45:  68795fc = 45:  5935a5b Final 0.0202 upgrade
+46:  e3c919d = 46:  d83771b Upgradeee...
+47:  8f669f1 = 47:  749f66d upgrade UUUU!!!!
+48:  a01b85f = 48:  b2273f3 Configure upgrade
+49:  50082c7 = 49:  6462230 FreeBSD patch
+50:  88306a5 = 50:  a6fa5d8 specify that 2025-* build with GNU make
+51:  4a61e4f = 51:  c8bccde wait a minute....
+52:  dff240d = 52:  e704322 fix logical absolute path resolution on FreeBSD
+53:  b2d5908 = 53:  2c4a326 LC_COLLATE should be sufficient for sort(1)
+54:  65ed448 = 54:  e81db34 Repro build on macOS
+55:  060d19b = 55:  2fbcafe Switch archive tarballs to GitHub release
+56:  78f7aeb = 56:  45b8cf0 Add locate
+57:  c934d2a = 57:  704facc less obvious deps
+58:  9eee40d = 58:  365bc3a remove Codeberg link & buncha other stuff
+59:  711ac4b = 59:  b1fda0f Abandon optenv
+60:  72cfd6b = 60:  082c2b5 Make claude's tests runnable
+61:  cab4e05 = 61:  3f83e38 rename temple to template
+62:  33be605 = 62:  68884a1 remove redundant use GenGenLib () line
+63:  76e210a = 63:  1149217 use gengenlib for inherited deps
+64:  360c260 = 64:  9950196 DO NOT PRUNE MY OTHER VARIABLES
+65:  8090577 = 65:  26c8c6c wrong prefix
+66:  9445d0a = 66:  83c47bd strip the "site" prefix from ./render invok
+67:  87a0919 = 67:  4b3525b require a newer GenGenLib at conf-time
+68:  0696110 = 68:  6ca744b move vendor/....woff2 dummy link inside
+69:  2ca5dfa = 69:  64bf8b8 un-eat news/
+70:  237cd6e ! 70:  02c1c4d migrate headers
+--- a/237cd6ef4111e56faca62fb85da3f09f287f211e	2026-11-06 08:13:38.000000000 +0000
++++ b/02c1c4d8896c8cba044961484ede1371020ce991	2026-11-06 08:13:38.000000000 +0000
+@@ -9,7 +9,8 @@
+ custom namespace as well
+ 
+ but siteconf is stingy as hell
+ 
+-+ siteconf -g -o Makefile.inc                                                                                           E: site/about.html: `${tem}/base/head.html': no such variable ${tem} (there are A a B b c)
+++ siteconf -g -o Makefile.inc
++E: site/about.html: `${tem}/base/head.html': no such variable ${tem} (there are A a B b c)
+ 
+ so uh... >n>
