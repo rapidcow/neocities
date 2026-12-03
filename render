@@ -45,8 +45,8 @@ sub pipe_head {
 # such a variable is said to be.... "present"
 sub gift { (defined $_[0] && length $_[0]) }
 
-my $D = { load_vars($B, pick => qw(A a B b c)) };
-my $O = { load_opts($B, pick => qw(www/base_url www/site_url)) };
+my $D = { load_vars($B, pick => [ qw(A a B b c) ]) };
+my $O = { load_opts($B, pick => [ qw(www/base_url www/site_url) ]) };
 gift (my $BASE_URL = $O->{'www/base_url'}) or die "error: missing base_url from MY/option.mk\n";
 gift (my $SITE_URL = $O->{'www/site_url'}) or die "error: missing site_url from MY/option.mk\n";
 my @include = map {
