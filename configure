@@ -192,7 +192,7 @@ our %OK = ();
 
 # Help text: [ flag, description, default ]
 # The default is deferred in a lambda for some reason.
-our @VARHELP = (
+our @DHELP = (
 	[ '-DA', N__('Project root, seen from current directory'),
 		sub { ('%#Q', $Dd{A}); } ],
 	[ '-DB', N__('Build directory, seen from the source tree'),
@@ -218,11 +218,11 @@ our @VARHELP = (
 	[ "-Dtem", "Template directory",
 		sub { defined $Dd{tem} ? ('%#Q', $Dd{tem}) : (); } ],
 );
-our @OPTHELP = (
+our @OHELP = (
 	[ "-Owww.base_url", "", sub { defined $Od{"www/base_url"} ? ('%#Q', $Od{"www/base_url"}) : (); } ],
 	[ "-Owww.site_url", "", sub { defined $Od{"www/site_url"} ? ('%#Q', $Od{"www/site_url"}) : (); } ],
 );
-our @FLAGHELP = (
+our @HELP = (
 	[ '-C', N__("Code set overrides (see I18N::CodeSets)") ],
 	[ '-h', N__('This help message'), undef, '--help, -?' ],
 	[ '-q', N__('Disable tips'), undef, '--quiet' ],
@@ -268,11 +268,11 @@ my $usage = do {
 	$cs->diag(__("usage: %s"), $cs->diag("%#q %s", $prog =>
 	'[-C spec ...] [-Dvar=val ...] [-Ovar=val ...] [-hq]'))
 	. "\n\n" . __("The following variables may be defined:") . "\n\n"
-	. section($w, @VARHELP)
-	. (@OPTHELP ? "\n" . __("Options with defaults:") . "\n\n" . section($w, @OPTHELP) : '')
+	. section($w, @DHELP)
+	. (@OHELP ? "\n" . __("Options with defaults:") . "\n\n" . section($w, @OHELP) : '')
 	. "\n" . __("Anything else you may -D or -O goes into MY/config.mk or MY/option.mk\n"
 		. "respectively, for the rulebook or for the files being transformed.") . "\n"
-	. "\n" . section($w, @FLAGHELP)
+	. "\n" . section($w, @HELP)
 	. "\n" . __("See also WwW::SiteConf::Configure.") . "\n";
 };
 

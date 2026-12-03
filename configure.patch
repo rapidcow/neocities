@@ -1,5 +1,5 @@
---- configure.new	2026-12-03 01:36:29.304052000 -0600
-+++ configure	2026-12-03 01:36:29.323545000 -0600
+--- configure.new	2026-12-03 01:44:14.045787000 -0600
++++ configure	2026-12-03 01:44:14.069667000 -0600
 @@ -16,6 +16,10 @@
  use File::Spec;
  use Getopt::Long qw( GetOptions );
@@ -28,5 +28,5 @@
 +	[ "-Dtem", "Template directory",
 +		sub { defined $Dd{tem} ? ('%#Q', $Dd{tem}) : (); } ],
  );
- our @OPTHELP = (
+ our @OHELP = (
  	[ "-Owww.base_url", "", sub { defined $Od{"www/base_url"} ? ('%#Q', $Od{"www/base_url"}) : (); } ],
