@@ -159,7 +159,7 @@ sub as_link {
 # (It originated from cooper-www.)
 sub locate {
 	(my $target = $location) =~ s/\A\///;
-	RdKw::WwW::GenLib::locate($O, $target, @_);
+	RdKw::WwW::GenLib::locate($SITE_URL, $BASE_URL, $target, @_);
 }
 
 sub to_json {
