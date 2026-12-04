@@ -1,5 +1,5 @@
---- configure.new	2026-12-03 01:44:14.045787000 -0600
-+++ configure	2026-12-03 01:44:14.069667000 -0600
+--- configure.new	2026-12-04 13:57:32.361838200 -0600
++++ configure	2026-12-04 13:57:32.525831500 -0600
 @@ -16,6 +16,10 @@
  use File::Spec;
  use Getopt::Long qw( GetOptions );
@@ -11,7 +11,7 @@
  sub status { $! = 0; $? = shift; @_; }
  
  # Bootstrap code.
-@@ -205,10 +209,14 @@
+@@ -211,10 +215,14 @@
  		sub { ('%#Q', $Dd{F}); } ],
  	[ '-De', N__('Directory marker'),
  		sub { ('%#Q', $Dd{e}); } ],
@@ -29,4 +29,4 @@
 +		sub { defined $Dd{tem} ? ('%#Q', $Dd{tem}) : (); } ],
  );
  our @OHELP = (
- 	[ "-Owww.base_url", "", sub { defined $Od{"www/base_url"} ? ('%#Q', $Od{"www/base_url"}) : (); } ],
+ 	[ "-Owww.base_url", N__("Host-relative base URL"), sub { defined $Od{"www/base_url"} ? ('%#Q', $Od{"www/base_url"}) : (); } ],
