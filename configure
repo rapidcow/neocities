@@ -57,7 +57,7 @@ BEGIN {
 
 use RdKw::I18N::CodeSets ();
 use RdKw::L10N::TextDomain ':module' => 'RdKw::WwW::SiteConf::L10N';
-use RdKw::WwW::GenGenLib 0.01_00 qw( parse_opts read_make write_make save_mdir );
+use RdKw::WwW::GenGenLib 0.01_00 qw( lock_mdir parse_opts read_make save_mdir );
 
 my ($cs, $me, $offset);
 
@@ -300,16 +300,15 @@ sub replay
 	foreach (@defs) {
 		my ($k, $arg) = @$_;
 		$k eq $class or next;
-		my ($key, $car, $val) = parse_opts($H, $Hk, $arg,
+		my ($key, $car, $aka) = parse_opts($H, $Hk, $arg,
 			$class, $Hd, $spec ? (spec => $spec) : (),
 			prog => 'E');
-		# The empty name is the root of all names:
-		# it may be reset, but must not have a value.
+		# The empty name is the root of all names.  Alone, it resets
+		# the values; with `~', it resets the sidecars.  parse_opts
+		# refuses a value or an alias for it.
 		if ($key eq '') {
-			defined($val) and die status 0,
-				$cs->tagmsg(E => $cs->diag(__(
-				"%s: empty name."), "-$class"));
-			$reset[defined($car)] = 1;
+			$reset[0] = 1 unless defined($car) || defined($aka);
+			$reset[1] = 1 if defined($car) && $car < 0;
 		}
 	}
 	@reset;
@@ -359,24 +358,33 @@ chdir to_fs($B) or die $cs->tagmsg(E => $cs->diag(__(
 	'cannot chdir to ${B} (aka %q): %m'), $B));
 my $Bdir = un_fs(getcwd());
 
+# Hold the locks of MY/var and MY/opt from before the old state is
+# read until save_mdir has written the new state.
+-d 'MY' or mkdir 'MY' or die $cs->tagmsg(E => $cs->diag(__(
+	"cannot mkdir %q: %m"), 'MY'));
+my %lock = map { $_ => lock_mdir("MY/$_", prog => $prog) } qw( var opt );
+
 # The second pass, on what ${B}/MY has saved: or, the first time,
-# on the defaults.  A sidecar that was never saved is the default.
-my (%oD, %oO, %D, %O, %Dk, %Ok);
+# on the defaults.  The sidecar map holds only overrides: an empty one
+# follows the defaults of this script.
+my (%d, %o, %D, %O, %dk, %ok, %Dk, %Ok);
 unless (!-f "MY/config.mk" || $D_reset) {
-	%D = %oD = read_make("MY/config.mk", prog => $prog);
+	%D = %d = read_make("MY/config.mk", prog => $prog);
 } else {
 	%D = %Dd;
 }
 unless (!-f "MY/option.mk" || $O_reset) {
-	%O = %oO = read_make("MY/option.mk", prog => $prog);
+	%O = %o = read_make("MY/option.mk", prog => $prog);
 } else {
 	%O = %Od;
 }
 
-%Dk = !-f "MY/config.km" || $Dk_reset ? %DK
-	: read_make("MY/config.km", prog => $prog);
-%Ok = !-f "MY/option.km" || $Ok_reset ? %OK
-	: read_make("MY/option.km", prog => $prog);
+unless ($Dk_reset) {
+	%Dk = %dk = read_make("MY/config.km", prog => $prog, forgive_missing => 1);
+}
+unless ($Ok_reset) {
+	%Ok = %ok = read_make("MY/option.km", prog => $prog, forgive_missing => 1);
+}
 
 # Absent keys in %D and %O inherit from our defaults.
 foreach ([ \%D, \%Dd ], [ \%O, \%Od ]) {
@@ -429,22 +437,22 @@ sub same_map
 	1;
 }
 
--d 'MY' or mkdir 'MY' or die $cs->tagmsg(E => $cs->diag(__(
-	"cannot mkdir %q: %m"), 'MY'));
+# A root reset (-D '' or -O '') did not read the old values, so
+# save_mdir cannot know the old files: it removes them all.
 foreach (
-	[ config => 'var', \%D, \%oD, \%Dk, \%DK ],
-	[ option => 'opt', \%O, \%oO, \%Ok, \%OK ],
+	[ config => 'var', $D_reset, \%d, \%dk, \%D, \%Dk, \%DK ],
+	[ option => 'opt', $O_reset, \%o, \%ok, \%O, \%Ok, \%OK ],
 ) {
-	my ($name, $dir, $H, $oH, $Hk, $HK) = @$_;
+	my ($name, $dir, $reset, $h, $hk, $H, $Hk, $HK) = @$_;
 	my $mf = "MY/$name.mk";
-	my $what = !-f $mf ? 2 : same_map($oH, $H) ? 0 : 1;
-	save_mdir("MY/$dir", $mf, $H, $oH, $Hk, $HK,
-		prog => $prog,
+	my $what = !-f $mf ? 2 : same_map($h, $H) ? 0 : 1;
+	save_mdir("MY/$dir", "MY/$name", $h, $hk, $H, $Hk, $HK,
+		prog => $prog, lock => $lock{$dir}, reset => $reset,
 		report => sub {
-			my ($key, $res) = @_;
+			my ($rel, $res) = @_;
 			$res or return;
 			# The directory itself is reported as `/'.
-			(my $path = "MY/$dir/$key") =~ s!//\z!/!;
+			(my $path = "MY/$dir/$rel") =~ s!//\z!/!;
 			print STDERR $cs->diag(
 				$res < 0 ? __("Removing %#q")
 				: $res > 1 ? __("Writing %#q")
@@ -454,7 +462,6 @@ foreach (
 	$what and print STDERR $cs->diag(
 		$what > 1 ? __("Writing %#q") : __("Updating %#q"),
 		$mf), "\n" unless $shutup;
-	write_make("MY/$name.km", $Hk, prog => $prog);
 }
 
 # Compute $B for `siteconf -g', as seen from the starting directory
