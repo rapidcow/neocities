@@ -2,7 +2,7 @@
 #
 # configure -- written by `siteconf -i' version 0.03_00.
 #
-# options: -Sa=site -Sb=public '-Dclean=&' -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib'
+# options: -Sa=site -Sb=public '-Dclean=&' -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MFile::Which -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib'
 #
 
 use utf8;
@@ -79,6 +79,7 @@ my $estat = 0;
 our @NEED;
 BEGIN {
 	@NEED = (
+		[ "File::Which", 0 ],
 		[ "HTML::FromANSI::Tiny", 0 ],
 		[ "HTML::Tiny", 0 ],
 		[ "RdKw::Algo::BSearch", "0.0044" ],
@@ -96,7 +97,9 @@ BEGIN {
 # The render script requires Template and GenLib for locate,
 # file2uri and uri2file.  At configure-time, parse_base from
 # GenLib is required for validating and initializing the
-# options www.site_url and www.base_url.
+# options www.site_url and www.base_url, or those that
+# `siteconf -i -Sopt.site_url=NAME -Sopt.base_url=NAME'
+# name.
 #
 # USE: RdKw::WwW::GenLib=0.03_00
 # USE: Template
@@ -110,11 +113,11 @@ BEGIN {
 sub preset_finish
 {
 	my ($D, $O) = @_;
-	defined $O->{'www/site_url'}
+	my ($site_url) = qw( www/site_url www/base_url );
+	defined $O->{$site_url}
 		or die status 0, $cs->tagmsg(E => $cs->diag(__(
-		"missing %q option"), 'www.site_url'));
-	eval { RdKw::WwW::GenLib::parse_base(
-		$O->{'www/site_url'}, $O->{'www/base_url'}); 1; }
+		"missing %q option"), do { (my $n = $site_url) =~ tr|/|.|; $n; }));
+	eval { RdKw::WwW::GenLib::parse_base(@$O{qw( www/site_url www/base_url )}); 1; }
 		or die $cs->tagmsg(E => $@);
 }
 
@@ -190,6 +193,10 @@ our %Od = (
 our %DK = ();
 our %OK = ();
 
+# Defaults that are found when this runs, as `siteconf -i -Svar.perl'
+# and `-Svar.sh' name them: the perl that runs this, and its shell.
+# A default that -D set already stays.
+
 # Help text: [ flag, description, default ]
 # The default is deferred in a lambda for some reason.
 our @DHELP = (
@@ -219,8 +226,8 @@ our @DHELP = (
 		sub { defined $Dd{tem} ? ('%#Q', $Dd{tem}) : (); } ],
 );
 our @OHELP = (
-	[ "-Owww.base_url", "", sub { defined $Od{"www/base_url"} ? ('%#Q', $Od{"www/base_url"}) : (); } ],
-	[ "-Owww.site_url", "", sub { defined $Od{"www/site_url"} ? ('%#Q', $Od{"www/site_url"}) : (); } ],
+	[ "-Owww.base_url", N__("Host-relative base URL"), sub { defined $Od{"www/base_url"} ? ('%#Q', $Od{"www/base_url"}) : (); } ],
+	[ "-Owww.site_url", N__("Absolute base URL"), sub { defined $Od{"www/site_url"} ? ('%#Q', $Od{"www/site_url"}) : (); } ],
 );
 our @HELP = (
 	[ '-C', N__("Code set overrides (see I18N::CodeSets)") ],
@@ -424,44 +431,32 @@ foreach (qw( b c )) {
 $D{e} =~ m!/! and die status 0, $cs->tagmsg(E => $cs->diag(__(
 	'${%s} may not contain a directory component.'), 'e'));
 
-# Are these maps (as read by read_make) the same?
-sub same_map
-{
-	my ($x, $y) = @_;
-	keys %$x == keys %$y or return 0;
-	foreach (keys %$x) {
-		exists $y->{$_} or return 0;
-		defined $x->{$_} == defined $y->{$_} or return 0;
-		!defined $x->{$_} || $x->{$_} eq $y->{$_} or return 0;
-	}
-	1;
-}
-
-# A root reset (-D '' or -O '') did not read the old values, so
-# save_mdir cannot know the old files: it removes them all.
 foreach (
-	[ config => 'var', $D_reset, \%d, \%dk, \%D, \%Dk, \%DK ],
-	[ option => 'opt', $O_reset, \%o, \%ok, \%O, \%Ok, \%OK ],
+	[ config => 'var', \%d, \%dk, \%D, \%Dk, \%DK ],
+	[ option => 'opt', \%o, \%ok, \%O, \%Ok, \%OK ],
 ) {
-	my ($name, $dir, $reset, $h, $hk, $H, $Hk, $HK) = @$_;
-	my $mf = "MY/$name.mk";
-	my $what = !-f $mf ? 2 : same_map($h, $H) ? 0 : 1;
-	save_mdir("MY/$dir", "MY/$name", $h, $hk, $H, $Hk, $HK,
-		prog => $prog, lock => $lock{$dir}, reset => $reset,
+	my ($name, $dir, $h, $hk, $H, $Hk, $HK) = @$_;
+	my $report = sub {
+		my ($path, $res) = @_;
+		$res or return;
+		print STDERR $cs->diag(
+			$res < 0 ? __("Removing %#q")
+			: $res > 1 ? __("Writing %#q")
+			: __("Updating %#q"),
+			$path), "\n" unless $shutup;
+	};
+	# save_mdir writes the sidecar map only if it has something, and
+	# removes it otherwise.
+	my @res = save_mdir("MY/$dir", "MY/$name", $h, $hk, $H, $Hk, $HK,
+		prog => $prog, lock => $lock{$dir},
 		report => sub {
 			my ($rel, $res) = @_;
-			$res or return;
 			# The directory itself is reported as `/'.
 			(my $path = "MY/$dir/$rel") =~ s!//\z!/!;
-			print STDERR $cs->diag(
-				$res < 0 ? __("Removing %#q")
-				: $res > 1 ? __("Writing %#q")
-				: __("Updating %#q"),
-				$path), "\n" unless $shutup;
+			$report->($path, $res);
 		});
-	$what and print STDERR $cs->diag(
-		$what > 1 ? __("Writing %#q") : __("Updating %#q"),
-		$mf), "\n" unless $shutup;
+	$report->("MY/$name.mk", $res[0]);
+	$report->("MY/$name.km", $res[1]);
 }
 
 # Compute $B for `siteconf -g', as seen from the starting directory
