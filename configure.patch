@@ -1,5 +1,5 @@
---- configure.new	2026-12-04 13:57:32.361838200 -0600
-+++ configure	2026-12-04 13:57:32.525831500 -0600
+--- configure.new	2026-12-04 14:01:51.271499300 -0600
++++ configure	2026-12-04 14:01:51.314502700 -0600
 @@ -16,6 +16,10 @@
  use File::Spec;
  use Getopt::Long qw( GetOptions );
@@ -11,7 +11,7 @@
  sub status { $! = 0; $? = shift; @_; }
  
  # Bootstrap code.
-@@ -211,10 +215,14 @@
+@@ -212,10 +216,14 @@
  		sub { ('%#Q', $Dd{F}); } ],
  	[ '-De', N__('Directory marker'),
  		sub { ('%#Q', $Dd{e}); } ],
