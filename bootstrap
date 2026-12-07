@@ -1,4 +1,5 @@
 #!/bin/sh
-set -e -x
-./configure
-siteconf -g -o Makefile.inc
+set -e
+./configure "$@"
+siteconf -g "$@" -Gredo -tsite -Sclean=clean
+mkdir -p .redo

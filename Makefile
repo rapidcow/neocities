@@ -1,9 +1,10 @@
 site:
-	./bootstrap
-	${MAKE} -f Makefile.inc site
+	@./bootstrap -q
+	redo site
 
 clean:
-	rm -rf public
+	@./bootstrap -q
+	redo clean
 
 test:
 	prove t/*.t
