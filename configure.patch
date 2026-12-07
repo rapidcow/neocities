@@ -1,5 +1,5 @@
---- configure.new	2026-12-03 01:44:14.045787000 -0600
-+++ configure	2026-12-03 01:44:14.069667000 -0600
+--- configure.new	2026-12-07 14:24:37
++++ configure	2026-12-07 14:24:42
 @@ -16,6 +16,10 @@
  use File::Spec;
  use Getopt::Long qw( GetOptions );
@@ -11,22 +11,18 @@
  sub status { $! = 0; $? = shift; @_; }
  
  # Bootstrap code.
-@@ -205,10 +209,14 @@
- 		sub { ('%#Q', $Dd{F}); } ],
- 	[ '-De', N__('Directory marker'),
- 		sub { ('%#Q', $Dd{e}); } ],
--	[ "-Dclean", "", sub { defined $Dd{clean} ? ('%#Q', $Dd{clean}) : (); } ],
--	[ "-Dinc", "", sub { defined $Dd{inc} ? ('%#Q', $Dd{inc}) : (); } ],
--	[ "-Dperl5opt", "", sub { defined $Dd{perl5opt} ? ('%#Q', $Dd{perl5opt}) : (); } ],
--	[ "-Dtem", "", sub { defined $Dd{tem} ? ('%#Q', $Dd{tem}) : (); } ],
-+	[ "-Dclean", "Include directory",
-+		sub { defined $Dd{clean} ? ('%#Q', $Dd{clean}) : (); } ],
-+	[ "-Dinc", "Include directory",
-+		sub { defined $Dd{inc} ? ('%#Q', $Dd{inc}) : (); } ],
-+	[ "-Dperl5opt", "Perl interpreter flags",
-+		sub { defined $Dd{perl5opt} ? ('%#Q', $Dd{perl5opt}) : (); } ],
-+	[ "-Dtem", "Template directory",
-+		sub { defined $Dd{tem} ? ('%#Q', $Dd{tem}) : (); } ],
+@@ -202,10 +206,10 @@
+ 	[ '-DR', N__('Transformation rules, from current directory'), $Dd{R} ],
+ 	[ '-DF', N__('Manifest, from current directory'), $Dd{F} ],
+ 	[ '-De', N__('Directory marker'), $Dd{e} ],
+-	[ "-Dclean", "", $Dd{clean} ],
+-	[ "-Dinc", "", $Dd{inc} ],
+-	[ "-Dperl5opt", "", $Dd{perl5opt} ],
+-	[ "-Dtem", "", $Dd{tem} ],
++	[ "-Dclean", "Include directory", $Dd{clean} ],
++	[ "-Dinc", "Include directory", $Dd{inc} ],
++	[ "-Dperl5opt", "Perl interpreter flags", $Dd{perl5opt} ],
++	[ "-Dtem", "Template directory", $Dd{tem} ],
  );
  our @OHELP = (
- 	[ "-Owww.base_url", "", sub { defined $Od{"www/base_url"} ? ('%#Q', $Od{"www/base_url"}) : (); } ],
+ 	[ "-Owww.base_url", N__("Host-relative base URL"), $Od{"www/base_url"} ],
