@@ -2,7 +2,7 @@
 #
 # configure -- written by `siteconf -i' version 0.03_00.
 #
-# options: -Sa=site -Sb=public '-Dclean=&' -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib'
+# options: -Sa=site -Sb=public '-Dclean=&' -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MFile::Which -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib'
 #
 
 use utf8;
@@ -79,6 +79,7 @@ my $estat = 0;
 our @NEED;
 BEGIN {
 	@NEED = (
+		[ "File::Which", 0 ],
 		[ "HTML::FromANSI::Tiny", 0 ],
 		[ "HTML::Tiny", 0 ],
 		[ "RdKw::Algo::BSearch", "0.0044" ],
