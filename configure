@@ -25,7 +25,9 @@ sub status { $! = 0; $? = shift; @_; }
 # Bootstrap code.
 our @CORE;
 BEGIN {
+	# version.pm before 0.9913 compares 0.01_00 below '0.0100'.
 	@CORE = (
+		[ "version" => '0.9913' ],
 		[ "RdKw::I18N::CodeSets" => '0' ],
 		[ "RdKw::L10N::TextDomain" => '0' ],
 		[ "RdKw::WwW::GenGenLib" => '0.0100' ],
@@ -222,6 +224,15 @@ our @HELP = (
 	[ '-q', N__('Disable tips'), undef, '--quiet' ],
 );
 
+# Good-enough display width: only recognizes
+# well-known wide-width character like CJK.
+sub measure
+{
+	my ($s) = @_;
+	my $wide = eval { scalar(() = $s =~ /[\p{Ea=W}\p{Ea=F}]/g) } || 0;
+	length($s) + $wide;
+}
+
 sub section
 {
 	my ($w, @row) = @_;
@@ -248,7 +259,8 @@ sub section
 		}
 		my $first = shift @line;
 		$first = ' ' x 2 . $first if length($first);
-		$text .= sprintf("  %-*s%s\n", $w, $flag, $first); # XXX: $flag may be full-width!
+		my $pad = $w - measure($flag);
+		$text .= ' ' x 2 . $flag .' ' x ($pad > 0 ? $pad : 0) . "$first\n";
 		$text .= ' ' x ($w + 3) . "$_\n" for @line;
 	}
 	$text;
@@ -431,9 +443,9 @@ foreach (
 		my ($path, $res) = @_;
 		$res or return;
 		print STDERR $cs->diag(
-			$res < 0 ? __("Removing %#q")
-			: $res > 1 ? __("Writing %#q")
-			: __("Updating %#q"),
+			$res < 0 ? __("Removed %#q")
+			: $res > 1 ? __("Wrote %#q")
+			: __("Updated %#q"),
 			$path), "\n" unless $shutup;
 	};
 	# save_mdir writes the sidecar map only if it has something, and
