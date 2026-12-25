@@ -18,13 +18,13 @@
 [% END -%]
 <body>
 <nav><pre>]--[ <a href="[% locate('./2025-01-03.html') | xml %]">prev</a> ]----------------------[ <a href="[% locate('./index.html') | xml %]">up</a> ]----------------------[ next ]--[</pre></nav>
-<main><pre>
+<main class="news"><pre>
 
                              <strong class="release">Tag 2025-02-02</strong>
                            [<a href="[% archive_dist('2025-02-02') | xml %]">tarball</a>] [<abbr title="[% archive_hash('sha256', '2025-02-02') | xml %]">sha256</abbr>]
-
-[% INCLUDE "NEWS/2025-02-02.txt" -%]
-
+</pre>
+[% INCLUDE "NEWS/2025-02-02.txt" | reflow -%]
+<pre>
 $ <strong>./diffsite</strong> 2025-01-03.tar.gz 2025-02-02.tar.gz
  about.html           |  12 <span class="add">++<span class="del">--</span></span>
  ansi.css             |  14 <span class="del">----</span>

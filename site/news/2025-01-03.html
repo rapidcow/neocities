@@ -18,13 +18,13 @@
 [% END -%]
 <body>
 <nav><pre>]--[ <a href="[% locate('./2024-11-10.html') | xml %]">prev</a> ]----------------------[ <a href="[% locate('./index.html') | xml %]">up</a> ]----------------------[ <a href="[% locate('./2025-02-02.html') | xml %]">next</a> ]--[</pre></nav>
-<main><pre>
+<main class="news"><pre>
 
                              <strong class="release">Tag 2025-01-03</strong>
                            [<a href="[% archive_dist('2025-01-03') | xml %]">tarball</a>] [<abbr title="[% archive_hash('sha256', '2025-01-03') | xml %]">sha256</abbr>]
-
-[% INCLUDE "NEWS/2025-01-03.txt" -%]
-
+</pre>
+[% INCLUDE "NEWS/2025-01-03.txt" | reflow -%]
+<pre>
       .----------------------------------------------------------.
       | <strong>Disclaimer:</strong> The original version I uploaded to Neocities |
       | has an erroneously unprocessed TT2 tag in <em>base.css</em> on    |
