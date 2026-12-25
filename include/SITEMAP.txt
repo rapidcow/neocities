@@ -1,9 +1,9 @@
-      <strong>*</strong> <a href="about.html">What is this place</a>?               # <a href="news/">What's cooking</a>?
+      <strong>*</strong> <a href="[% locate('about.html') | xml %]">What is this place</a>?               # <a href="[% locate('news/index.html') | xml %]">What's cooking</a>?
 [% FILTER html -%]
         (What people normally               (Change log &
          call an ``about'' page)             time machine)
 [% END -%]
-      # <a href="links.html">Some goodies I like</a>               # Notes and philosophy
+      # <a href="[% locate('links.html') | xml %]">Some goodies I like</a>               # Notes and philosophy
 [% FILTER html -%]
         (Link dump & inspirations)          (Mental powerhouse)
 [% END -%]
