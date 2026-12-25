@@ -1,6 +1,6 @@
 site:
 	@./bootstrap -q
-	redo site
+	redo site/all
 
 clean:
 	@./bootstrap -q

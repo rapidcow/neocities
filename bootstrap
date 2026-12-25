@@ -1,5 +1,5 @@
 #!/bin/sh
 set -e
 ./configure "$@"
-siteconf -g "$@" -Gredo -tsite -Sclean=clean
+siteconf -g "$@" -Gredo -tsite=site/all -Sclean=clean
 mkdir -p .redo
