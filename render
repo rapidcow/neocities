@@ -244,7 +244,8 @@ sub static
 		} else {
 			my $v = version($s_file);
 			$s_path = file2uri($s_name);
-			$out = locate($SITE_URL, $BASE_URL, $path,
+			$out = RdKw::WwW::GenLib::locate(
+				$SITE_URL, $BASE_URL, $path,
 				$s_home . $s_path);
 			$out .= "?v=$v";
 		}
