@@ -18,7 +18,7 @@ echo "my cpanm is '$mycpan'"
 
 # under $tmp so that it gets cleaned up with the rest
 bsearch="$tmp/.deps/Algo-BSearch"
-fetch_git "$bsearch" "$ALGO_BSEARCH_COMMIT" "${ALGO_BSEARCH_MIRRORS[@]}"
+fetch_git "$bsearch" "$ALGO_BSEARCH_CURRENT" "${ALGO_BSEARCH_MIRRORS[@]}"
 
 ${GNU_MAKE} site PERL5="$myperl -Ilib -I'$bsearch/lib'"
 

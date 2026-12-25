@@ -136,7 +136,7 @@ fetch_git () {
 
 # RdKw::Algo::BSearch v0.00_44 (replaces List::BisectSearch)
 # add more mirrors here; any of them will do
-ALGO_BSEARCH_COMMIT=5e6f1f811461dbfc371a8f7b9414ad3992d60547
+ALGO_BSEARCH_CURRENT=5e6f1f811461dbfc371a8f7b9414ad3992d60547
 ALGO_BSEARCH_MIRRORS=(
 	https://git.rapidcow.org/pub/lib/perl5/Algo-BSearch.git
 # Popular guys
