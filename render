@@ -160,7 +160,28 @@ sub as_link {
 # (It originated from cooper-www.)
 sub locate {
 	(my $target = $location) =~ s/\A\///;
-	RdKw::WwW::GenLib::locate($SITE_URL, $BASE_URL, $target, @_);
+	my $uri = RdKw::WwW::GenLib::locate(
+		$SITE_URL, $BASE_URL, $target,
+		@_);
+	rewrite($uri);
+}
+
+# URL rewrite for a web server that tries $uri.html
+# and $uri/index.html in addition to a naive lookup:
+# so for instance, $uri = "about" loads about.html,
+# and $uri = "blog/" loads blog/index.html.
+sub rewrite
+{
+	my ($uri) = @_;
+	if (defined $SITE_URL && $SITE_URL =~ m{^https?://}i) {
+		if ($uri =~ s{([^/]+)\.html$}{(
+			$1 eq "index" ? "" : $1 )}eig)
+		{
+			$uri = '.' unless length $uri;
+			$uri =~ s{/$}{} if $uri =~ m{(?:\A|/)\.\./\z};
+		}
+	}
+	$uri;
 }
 
 sub to_json {
@@ -247,6 +268,7 @@ sub static
 			$out = RdKw::WwW::GenLib::locate(
 				$SITE_URL, $BASE_URL, $path,
 				$s_home . $s_path);
+			$out = rewrite($out);
 			$out .= "?v=$v";
 		}
 		1;
