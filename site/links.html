@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-[%
+[%# vim:set ft=tt2html:
+ # :------- 8< -------:
  # HAVE: ${a}/links.html
  # NEED: ${tem}/base/head.html
  # JUST-NEED: ${B}/${b}/ansi.css
  # JUST-NEED: ${B}/${b}/main.css
 -%]
-[%# base.css is NEEDed because base/head.html itself calls get_version('${B}/${b}/base.css') -%]
 <html lang="en">
 [% WRAPPER base/head.html
    title = 'rapidcow@neocities:~$'
 -%]
-  <link rel="stylesheet" type="text/css" href="[% location | to_root %]ansi.css?v=[% get_version('${B}/${b}/ansi.css') %]">
-  <link rel="stylesheet" type="text/css" href="[% location | to_root %]main.css?v=[% get_version('${B}/${b}/main.css') %]">
+  <link rel="stylesheet" type="text/css" href="[% static('ansi.css') | xml %]">
+  <link rel="stylesheet" type="text/css" href="[% static('main.css') | xml %]">
 [% END -%]
 <body>
-  <body>
+  <main>
     <h1>Links</h1>
     <p>things I like in no particular order</p>
     <ul>
@@ -24,6 +24,9 @@
           [<a href="https://www.youtube.com/watch?v=QHQl_gR016c">*</a>]
           is the final song of my first(?) piano CD.
           So I decided to learn more of his lyric pieces...</li>
+	<li>This awfully similar Mazurka Scriabin wrote...
+	  <a href="https://www.youtube.com/watch?v=4I3is675kMU&t=171">Op.25 No.2</a>
+          (I like Scriabin in his Chopinesque but also unique era :)</li>
         </ul>
       </li>
       <li>Ravel ``Forlane'' [<a href="https://www.youtube.com/watch?v=3p5nVJNTmNc">*</a>]</li>
@@ -68,5 +71,6 @@
       <li>Other than <a href="https://melonking.net/">Melon King</a>, I should also mention <a href="https://vidapon.net/">Vidapon</a>.  Also Stupeid (recently became a <a href="https://stupied.net//">domain</a>?  Good for them I guess :)</li>
     </ul>
     <p><a href="/">Go back</a></p>
-  </body>
+  </main>
+</body>
 </html>

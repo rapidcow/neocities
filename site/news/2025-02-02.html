@@ -1,6 +1,6 @@
-[%
+[%# vim:set ft=tt2html:
+ # :------- 8< -------:
  # HAVE: ${a}/news/2025-02-02.html
- # JUST-NEED: ${B}/${b}/base.css
  # JUST-NEED: ${B}/${b}/ansi.css
  # JUST-NEED: ${B}/${b}/main.css
  # JUST-NEED: ${B}/${b}/news.css
@@ -11,12 +11,12 @@
 [% SET title = "refs/tags/2025-02-02" -%]
 <html lang="en">
 [% WRAPPER base/head.html %]
-  <link rel="stylesheet" type="text/css" href="[% location | to_root %]ansi.css?v=[% get_version('${B}/${b}/ansi.css') %]">
-  <link rel="stylesheet" type="text/css" href="[% location | to_root %]main.css?v=[% get_version('${B}/${b}/main.css') %]">
-  <link rel="stylesheet" type="text/css" href="[% location | to_root %]news.css?v=[% get_version('${B}/${b}/news.css') %]">
+  <link rel="stylesheet" type="text/css" href="[% static('ansi.css') | xml %]">
+  <link rel="stylesheet" type="text/css" href="[% static('main.css') | xml %]">
+  <link rel="stylesheet" type="text/css" href="[% static('news.css') | xml %]">
 [% END -%]
 <body>
-<nav><pre>]--[ <a href="2025-01-03.html">prev</a> ]----------------------[ <a href=".">up</a> ]----------------------[ next ]--[</pre></nav>
+<nav><pre>]--[ <a href="[% locate('./2025-01-03.html') | xml %]">prev</a> ]----------------------[ <a href="[% locate('./index.html') | xml %]">up</a> ]----------------------[ next ]--[</pre></nav>
 <main><pre>
 
                              <strong class="release">Tag 2025-02-02</strong>

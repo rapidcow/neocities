@@ -1,15 +1,17 @@
-[%
+[%# vim:set ft=tt2html:
+ # :------- 8< -------:
  # HAVE: ${a}/vendor/index.html
  # NEED: ${tem}/minimal/head.html
 -%]
 <!DOCTYPE html>
 <html>
-[% SET title = "Vendor files" -%]
-[% INCLUDE minimal/head.html -%]
-<body>
+[% INCLUDE minimal/head.html
+  title = "Vendor files"
+-%]
+<body><main>
   <h1>Vendor files</h1>
   <p>This directory contains files which I did not create.</p>
-  <ul><li><a href="oldschool-pc-fonts/"><strong>oldschool-pc-fonts</strong></a>:
+  <ul><li><a href="[% locate('./oldschool-pc-fonts/index.html') | xml %]"><strong>oldschool-pc-fonts</strong></a>:
   For the IBM font!</li></ul>
-</body>
+</main></body>
 </html>

@@ -1,6 +1,7 @@
-[%
+<!DOCTYPE html>
+[%# vim:set ft=tt2html:
+ # :------- 8< -------:
  # HAVE: ${a}/index.html
- # JUST-NEED: ${B}/${b}/base.css
  # JUST-NEED: ${B}/${b}/ansi.css
  # JUST-NEED: ${B}/${b}/main.css
  # NEED: ${tem}/base/head.html
@@ -8,13 +9,12 @@
  # NEED: ${inc}/SITEMAP.txt
  # NEED: ${inc}/EPILOG.txt
 -%]
-<!DOCTYPE html>
 <html lang="en">
 [% WRAPPER base/head.html
    title = 'rapidcow@neocities:~$'
 -%]
-  <link rel="stylesheet" type="text/css" href="[% location | to_root %]ansi.css?v=[% get_version('${B}/${b}/ansi.css') %]">
-  <link rel="stylesheet" type="text/css" href="[% location | to_root %]main.css?v=[% get_version('${B}/${b}/main.css') %]">
+  <link rel="stylesheet" type="text/css" href="[% static('ansi.css') | xml %]">
+  <link rel="stylesheet" type="text/css" href="[% static('main.css') | xml %]">
 [% END -%]
 <body>
 <main>

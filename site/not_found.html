@@ -1,4 +1,5 @@
-[%
+[%# vim:set ft=tt2html:
+ # :------- 8< -------:
  # HAVE: ${a}/not_found.html
  # JUST-NEED: ${B}/${b}/base.css
  # JUST-NEED: ${B}/${b}/ansi.css
@@ -7,10 +8,12 @@
 -%]
 <!DOCTYPE html>
 <html lang="en">
-[% SET title = '404 Not Found' -%]
-[% WRAPPER base/head.html %]
-  <link rel="stylesheet" type="text/css" href="[% '/' | as_link(0) | xml %]ansi.css?v=[% get_version('${B}/${b}/ansi.css') %]">
-  <link rel="stylesheet" type="text/css" href="[% '/' | as_link(0) | xml %]main.css?v=[% get_version('${B}/${b}/main.css') %]">
+[% WRAPPER base/head.html
+  title = '404 Not Found'
+  limbo = 1
+-%]
+  <link rel="stylesheet" type="text/css" href="[% static('/ansi.css') | xml %]">
+  <link rel="stylesheet" type="text/css" href="[% static('/main.css') | xml %]">
 [% END -%]
 <body>
 <main>

@@ -22,6 +22,7 @@ use Time::Piece;
 
 use File::Which;
 use RdKw::IPC::Unix;
+use RdKw::WwW::GenLib qw(file2uri);
 
 my %o;
 getopts('B:b:', \%o) && @ARGV == 1
@@ -207,27 +208,66 @@ EUGH
 	\%hash_map;
 }
 
-# Version the built bytes, and only resources declared by this page (or by
-# what it names, as in the head template): ${B}/${b}/x.css or as written out.
-sub get_version {
-	@_ == 1 or die "get_version requires one resource name\n";
-	my ($name) = @_;
-	my $path = File::Spec->canonpath(subs_dep($D, $name));
-	$built eq '.' || index($path, "$built/") == 0
-		or die "get_version: $name is not built (not under \${B}/\${b})\n";
-	# (as it is, not looked for in INCLUDE_PATH)
-	my $error;
-	($path, $error) = $provider->access(
-		File::Spec->file_name_is_absolute($path) ? $path : "./$path");
-	defined $error and die "get_version: $error\n";
-	defined $path or die "get_version: $name is not there\n";
-	open my $fh, '<:raw', $path or die "open $path: $!\n";
+# Backported from old-home (soft dep amended by claude)
+sub static
+{
+	my $me = 'static';
+	my $cs = RdKw::I18N::CodeSets->locale;
+	my $shutup = 1;
+	@_ == 1 or die Template::Exception->new(
+		usage => "[% $me(FILE) %]");
+	my ($s_home, $s_name) = ($_[0] =~ m!^(/{,2})(.*)!s);
+	my $out;
+	eval {
+		my $s_path = File::Spec->catfile($D->{B}, $D->{b},
+			split('/', $s_name));
+		# A path from here, not a name for INCLUDE_PATH to find:
+		# one that is missing is still known by its declaration.
+		$s_path = "./$s_path"
+			unless File::Spec->file_name_is_absolute($s_path);
+		my ($s_file, $error, $soft) = $provider->access($s_path);
+		defined $error and die "$error\n";
+		if (!defined $s_file) {
+			# What is only wanted may be missing: the build went
+			# on without it (siteconf -g said so), and so do we.
+			# What is needed, or not known to be wanted, may not.
+			$soft or die $cs->diag(
+				"%Q: static asset not found\n", $s_name);
+			warn $cs->diag(
+				"%s: %Q: optional static asset not found\n",
+				$me, $s_name) unless $shutup;
+			# A dummy in its place: an empty data URI is never
+			# requested, and is no image, so an <img> of it keeps
+			# its width and height, and shows its alt text.
+			$out = 'data:,';
+		} else {
+			my $v = version($s_file);
+			$s_path = file2uri($s_name);
+			$out = locate($SITE_URL, $BASE_URL, $location,
+				$s_home . $s_path);
+			$out .= "?v=$v";
+		}
+		1;
+	} or do {
+		chomp (my $e = $@);
+		die Template::Exception->new($me => $e);
+	};
+	$out;
+}
+
+sub version
+{
+	my $me = 'version';
+	my $cs = RdKw::I18N::CodeSets->locale;
+	my ($asset) = @_;
+	open my $fh, '<:raw', $cs->to_fs($asset) or die $cs->diag(
+		"%s: open < %Q: %m\n", $me, $asset);
 	my $dgst = Digest::SHA->new(1);
-	$dgst->addfile($fh);
-	close $fh or die "close $path: $!\n";
-	my $hash = $dgst->b64digest;
-	$hash =~ tr'+/='-_.';
-	$hash; # hash! what an impactful statement :)
+	eval { $dgst->addfile($fh); 1; } or die $cs->diag(
+		"%s: addfile(%Q): %s", $me, $asset, $@);
+	close $fh;
+	(my $hash = $dgst->b64digest) =~ tr'+/='-_.';
+	$hash;
 }
 
 sub changelog {
@@ -317,11 +357,13 @@ my $temple = Template->new({
 }) || die $Template::ERROR, "\n";
 
 $temple->process($file, {
-	(defined $location ? (location => $location) : ()),
+	location => $location,
+	# the more modern alias of location
+	path => $location,
 	D => $D,
 	archive_dist => \&archive_dist,
 	archive_hash => \&archive_hash,
-	get_version => \&get_version,
+	static => \&static,
 	changelog => \&changelog,
 	locate => \&locate,
 }) || die $temple->error(), "\n";

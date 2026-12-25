@@ -1,4 +1,5 @@
-[%
+[%# vim:set ft=tt2html:
+ # :------- 8< -------:
  # base/head.html - base <head> template
  #
  # HAVE: ${tem}/base/head.html
@@ -7,27 +8,24 @@
 [% DEFAULT
   title = "rapidcow in neocities"
   author = "rapidcow"
-# location = ""  # Location is set from $I{HAVE}, so this is fine.
-  content = "\n"
+  content = "\n";
+  # way to home
+  SET earth = limbo ? "/" : ""
 -%]
 <head>
   <meta charset="UTF-8">
   <title>[% title | html %]</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="[% author | xml %]">
-[% IF location -%]
-  <link rel="canonical" type="text/html" href="[% locate('//') | xml %]">
-[% END -%]
+[%# Every path is reversible now, so this conditional is redundant. -%]
+  <link rel="canonical" type="text/html" href="[% locate('//' _ path) | xml %]">
   <!-- The ?v=... invalidates browser cache when the content changes. -->
   <!-- (for the observant: this is the URL-safe base64 SHA-1 of the built file.) -->
   <!-- SHA-1 is not "secure", but good enough for a small site like this. -->
 [%# to_root() will be a problem if we don't have a location #-%]
 [%# in that case we just don't even bother figure out how to #-%]
 [%# climb up - we'll just fall straight back to the root. #-%]
-[% IF location -%]
-  <link rel="stylesheet" type="text/css" href="[% locate('base.css') | xml %]?v=[% get_version('${B}/${b}/base.css') %]">
-[% ELSE -%]
-  <link rel="stylesheet" type="text/css" href="[% locate('/base.css') | xml %]?v=[% get_version('${B}/${b}/base.css') %]">
-[% END -%]
+  <link rel="stylesheet" type="text/css" href="[%
+     static(earth _ 'base.css') | xml %]">
 [% content -%]
 </head>
