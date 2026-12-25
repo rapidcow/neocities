@@ -1,6 +1,5 @@
 [%
  # HAVE: ${a}/news/index.html
- # JUST-NEED: ${B}/${b}/base.css
  # JUST-NEED: ${B}/${b}/ansi.css
  # JUST-NEED: ${B}/${b}/main.css
  # JUST-NEED: ${B}/${b}/news.css
@@ -11,12 +10,13 @@
  # NEED: ${inc}/NEWS/2024-11-09.txt
 -%]
 <!DOCTYPE html>
-[% SET title = "git rev-list HEAD~n.. | decorate --with-magic" -%]
 <html lang="en">
-[% WRAPPER base/head.html %]
-  <link rel="stylesheet" type="text/css" href="[% location | to_root %]ansi.css?v=[% get_version('${B}/${b}/ansi.css') %]">
-  <link rel="stylesheet" type="text/css" href="[% location | to_root %]main.css?v=[% get_version('${B}/${b}/main.css') %]">
-  <link rel="stylesheet" type="text/css" href="[% location | to_root %]news.css?v=[% get_version('${B}/${b}/news.css') %]">
+[% WRAPPER base/head.html
+  title = "git rev-list HEAD~n.. | decorate --with-magic"
+-%]
+  <link rel="stylesheet" type="text/css" href="[% static('ansi.css') | xml %]">
+  <link rel="stylesheet" type="text/css" href="[% static('main.css') | xml %]">
+  <link rel="stylesheet" type="text/css" href="[% static('news.css') | xml %]">
 [% END -%]
 <body>
 <main><pre>[%-#%]
@@ -26,19 +26,19 @@
   to change.  Permanent links + archived tarballs are in the subheadings.
   (For a link back home, click <a href="[% location | to_root %]">here</a>.)
 
-                             <a class="release" href="2025-02-02.html">Tag 2025-02-02</a>
+                             <a class="release" href="[% locate('./2025-02-02.html') | xml %]">Tag 2025-02-02</a>
 
 [% INCLUDE "NEWS/2025-02-02.txt" -%]
 
-                             <a class="release" href="2025-01-03.html">Tag 2025-01-03</a>
+                             <a class="release" href="[% locate('./2025-01-03.html') | xml %]">Tag 2025-01-03</a>
 
 [% INCLUDE "NEWS/2025-01-03.txt" -%]
 
-                             <a class="release" href="2024-11-10.html">Tag 2024-11-10</a>
+                             <a class="release" href="[% locate('./2024-11-10.html') | xml %]">Tag 2024-11-10</a>
 
 [% INCLUDE "NEWS/2024-11-10.txt" -%]
 
-                             <a class="release" href="2024-11-09.html">Tag 2024-11-09</a>
+                             <a class="release" href="[% locate('./2024-11-09.html') | xml %]">Tag 2024-11-09</a>
 
 [% INCLUDE "NEWS/2024-11-09.txt" -%]
 </pre></main>
