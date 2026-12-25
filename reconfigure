@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-siteconf -if -o configure.new -o render:/dev/null -Sa=site -Sb=public -Dclean='&' \
+siteconf -if -o configure.new -o render:/dev/null -Sa=site -Sb=public \
 	-Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ \
 	-P web \
 	-MRdKw::WwW::GenGenLib=0.0100 \
@@ -10,7 +10,8 @@ siteconf -if -o configure.new -o render:/dev/null -Sa=site -Sb=public -Dclean='&
 	-MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate \
 	-MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix \
 	-Dperl5opt='-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib' \
-	-DA@ -Db@
+	-Dt.vnu=vnu \
+	-DA@ -Db@ -Dt@
 set -x
 cp configure.new configure
 patch < configure.patch

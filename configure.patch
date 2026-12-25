@@ -1,5 +1,5 @@
---- configure.new	2026-12-25 06:35:48
-+++ configure	2026-12-25 06:35:48
+--- configure.new	2026-12-25 14:40:35
++++ configure	2026-12-25 14:41:32
 @@ -16,6 +16,10 @@
  use File::Spec;
  use Getopt::Long qw( GetOptions );
@@ -11,17 +11,17 @@
  sub status { $! = 0; $? = shift; @_; }
  
  # Bootstrap code.
-@@ -208,10 +212,10 @@
+@@ -209,10 +213,10 @@
  	[ '-DR', N__('Makefile, from the project root'), $Dd{R} ],
  	[ '-DF', N__('Manifest, from the project root'), $Dd{F} ],
  	[ '-De', N__('Directory marker'), $Dd{e} ],
--	[ "-Dclean", "", $Dd{clean} ],
 -	[ "-Dinc", "", $Dd{inc} ],
 -	[ "-Dperl5opt", "", $Dd{perl5opt} ],
+-	[ "-Dt.vnu", "", $Dd{"t/vnu"} ],
 -	[ "-Dtem", "", $Dd{tem} ],
-+	[ "-Dclean", "Include directory", $Dd{clean} ],
 +	[ "-Dinc", "Include directory", $Dd{inc} ],
 +	[ "-Dperl5opt", "Perl interpreter flags", $Dd{perl5opt} ],
++	[ "-Dt.vnu", "Validator Nu", $Dd{"t/vnu"} ],
 +	[ "-Dtem", "Template directory", $Dd{tem} ],
  );
  our @OHELP = (

@@ -2,7 +2,7 @@
 #
 # configure -- written by `siteconf -i' version 0.03_00.
 #
-# options: -Sa=site -Sb=public '-Dclean=&' -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MFile::Which -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib' -DA@ -Db@
+# options: -Sa=site -Sb=public -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MFile::Which -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib' -Dt.vnu=vnu -DA@ -Db@ -Dt@
 #
 
 use utf8;
@@ -184,10 +184,10 @@ our %Dd = (
 	a => "site",
 	b => "public",
 	c => "temp",
-	clean => "&",
 	e => ".ok",
 	inc => "include",
 	perl5opt => "-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib",
+	"t/vnu" => "vnu",
 	tem => "template",
 );
 our %Od = (
@@ -197,6 +197,7 @@ our %Od = (
 our %DK = (
 	A => 1,
 	b => 1,
+	t => 1,
 );
 our %OK = ();
 
@@ -212,9 +213,9 @@ our @DHELP = (
 	[ '-DR', N__('Makefile, from the project root'), $Dd{R} ],
 	[ '-DF', N__('Manifest, from the project root'), $Dd{F} ],
 	[ '-De', N__('Directory marker'), $Dd{e} ],
-	[ "-Dclean", "Include directory", $Dd{clean} ],
 	[ "-Dinc", "Include directory", $Dd{inc} ],
 	[ "-Dperl5opt", "Perl interpreter flags", $Dd{perl5opt} ],
+	[ "-Dt.vnu", "Validator Nu", $Dd{"t/vnu"} ],
 	[ "-Dtem", "Template directory", $Dd{tem} ],
 );
 our @OHELP = (
