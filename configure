@@ -2,7 +2,7 @@
 #
 # configure -- written by `siteconf -i' version 0.03_00.
 #
-# options: -Sa=site -Sb=public '-Dclean=&' -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MFile::Which -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib'
+# options: -Sa=site -Sb=public '-Dclean=&' -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MFile::Which -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib' -DA@ -Db@
 #
 
 use utf8;
@@ -194,7 +194,10 @@ our %Od = (
 	"www/base_url" => "/",
 	"www/site_url" => "https://rapidcow.neocities.org/",
 );
-our %DK = ();
+our %DK = (
+	A => 1,
+	b => 1,
+);
 our %OK = ();
 
 # Help text: [ flag, description, default ]

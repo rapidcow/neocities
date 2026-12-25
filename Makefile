@@ -6,7 +6,13 @@ clean:
 	@./bootstrap -q
 	redo clean
 
+view:
+	@./bootstrap -q
+	IFS= read -r A < MY/var/A && \
+	IFS= read -r b < MY/var/b && \
+	"$$A"/httpd.psgi -d "$$b"
+
 test:
 	prove t/*.t
 
-.PHONY: site archive clean test
+.PHONY: site clean view test

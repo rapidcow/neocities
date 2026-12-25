@@ -9,7 +9,8 @@ siteconf -if -o configure.new -o render:/dev/null -Sa=site -Sb=public -Dclean='&
 	-MFile::Which \
 	-MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate \
 	-MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix \
-	-Dperl5opt='-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib'
+	-Dperl5opt='-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib' \
+	-DA@ -Db@
 set -x
 cp configure.new configure
 patch < configure.patch
