@@ -1,10 +1,11 @@
-      <strong>*</strong> <a href="[% locate('about.html') | xml %]">What is this place</a>?               # <a href="[% locate('news/index.html') | xml %]">What's cooking</a>?
-[% FILTER html -%]
-        (What people normally               (Change log &
-         call an ``about'' page)             time machine)
-[% END -%]
-      # <a href="[% locate('links.html') | xml %]">Some goodies I like</a>               # Notes and philosophy
-[% FILTER html -%]
-        (Link dump & inspirations)          (Mental powerhouse)
-[% END -%]
-<em>Note</em>: Pages prefixed with a `#' sign are a work in progress.
+<div class="sitemap">
+  <div><strong>*</strong> <a href="[% locate('about.html') | xml %]">What is this place</a>?
+    <p>[% FILTER html %](What people normally call an ``about'' page)[% END %]</p></div>
+  <div># <a href="[% locate('news/index.html') | xml %]">What's cooking</a>?
+    <p>[% FILTER html %](Change log & time machine)[% END %]</p></div>
+  <div># <a href="[% locate('links.html') | xml %]">Some goodies I like</a>
+    <p>[% FILTER html %](Link dump & inspirations)[% END %]</p></div>
+  <div># Notes and philosophy
+    <p>(Mental powerhouse)</p></div>
+</div>
+<p><em>Note</em>: Pages prefixed with a `#' sign are a work in progress.</p>

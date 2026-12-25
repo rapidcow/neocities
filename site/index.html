@@ -17,17 +17,15 @@
   <link rel="stylesheet" type="text/css" href="[% static('main.css') | xml %]">
 [% END -%]
 <body>
-<main>
+<main class="home">
 <pre>[%# don't delete this pre tag! -%]
 $ <strong>cat</strong> WELCOME.txt
 [% INCLUDE WELCOME.txt -%]
-
-$ <strong>cat</strong> SITEMAP.txt
-[% INCLUDE SITEMAP.txt -%]
-
-$ <strong>cat</strong> EPILOG.txt[%# TAGLINE.txt &amp;&amp; <strong>fortune</strong> %]
-[% INCLUDE EPILOG.txt -%]
 </pre>
+<pre class="prompt">$ <strong>cat</strong> SITEMAP.txt</pre>
+[% INCLUDE SITEMAP.txt -%]
+<pre class="prompt">$ <strong>cat</strong> EPILOG.txt[%# TAGLINE.txt &amp;&amp; <strong>fortune</strong> %]</pre>
+[% INCLUDE EPILOG.txt -%]
 </main>
 </body>
 </html>

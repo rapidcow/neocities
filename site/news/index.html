@@ -19,28 +19,24 @@
   <link rel="stylesheet" type="text/css" href="[% static('news.css') | xml %]">
 [% END -%]
 <body>
-<main><pre>[%-#%]
-                             <strong>What's cooking</strong>
+<main class="news">
+  <h1>What's cooking</h1>
 
-  This page is an overview of the last few updates.  Content is subject
+  <p>This page is an overview of the last few updates.  Content is subject
   to change.  Permanent links + archived tarballs are in the subheadings.
-  (For a link back home, click <a href="[% locate('index.html') %]">here</a>.)
+  (For a link back home, click <a href="[% locate('index.html') | xml %]">here</a>.)</p>
 
-                             <a class="release" href="[% locate('./2025-02-02.html') | xml %]">Tag 2025-02-02</a>
+  <h2><a class="release" href="[% locate('./2025-02-02.html') | xml %]">Tag 2025-02-02</a></h2>
+[% INCLUDE "NEWS/2025-02-02.txt" | reflow -%]
 
-[% INCLUDE "NEWS/2025-02-02.txt" -%]
+  <h2><a class="release" href="[% locate('./2025-01-03.html') | xml %]">Tag 2025-01-03</a></h2>
+[% INCLUDE "NEWS/2025-01-03.txt" | reflow -%]
 
-                             <a class="release" href="[% locate('./2025-01-03.html') | xml %]">Tag 2025-01-03</a>
+  <h2><a class="release" href="[% locate('./2024-11-10.html') | xml %]">Tag 2024-11-10</a></h2>
+[% INCLUDE "NEWS/2024-11-10.txt" | reflow -%]
 
-[% INCLUDE "NEWS/2025-01-03.txt" -%]
-
-                             <a class="release" href="[% locate('./2024-11-10.html') | xml %]">Tag 2024-11-10</a>
-
-[% INCLUDE "NEWS/2024-11-10.txt" -%]
-
-                             <a class="release" href="[% locate('./2024-11-09.html') | xml %]">Tag 2024-11-09</a>
-
-[% INCLUDE "NEWS/2024-11-09.txt" -%]
-</pre></main>
+  <h2><a class="release" href="[% locate('./2024-11-09.html') | xml %]">Tag 2024-11-09</a></h2>
+[% INCLUDE "NEWS/2024-11-09.txt" | reflow -%]
+</main>
 </body>
 </html>

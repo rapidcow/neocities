@@ -190,6 +190,23 @@ sub to_json {
 	$h->json_encode ($text);
 }
 
+# reflow(text): turn a hand-wrapped NEWS entry into markup that the
+# browser can wrap: a list if it has bullets, else a paragraph
+sub reflow
+{
+	my ($text) = @_;
+	my ($lead, @items) = split /^[ \t]*&bull;[ \t]*/m, $text;
+	s/\s+\z// for grep { defined } $lead, @items;
+	my $out = '';
+	if (defined $lead && $lead =~ /\S/) {
+		$lead =~ s/\A\s+//;
+		$out .= "<p>$lead</p>\n";
+	}
+	$out .= join '', "<ul>\n", (map { "<li>$_</li>\n" } @items), "</ul>\n"
+		if @items;
+	return $out;
+}
+
 sub archive_dist
 {
 	my ($tag) = @_;
@@ -309,11 +326,11 @@ my $htmlify = Poly::Ansi2Html->new(tag => 'strong', no_plain_tag => 1);
 # https://stackoverflow.com/a/1441062
 my $Git_log = $Git->new->set (
 	'log', '--color=always',
-	'--pretty=format:%h%x09%ai%x09%s%x09%C(auto)%d',
+	'--pretty=format:%h%x09%H%x09%ai%x09%s%x09%C(auto)%d',
 	shift
 )->dup(">|", my $revh, "</dev/null")->spawn;
 while (<$revh>) {
-	chomp; my ($oid, $ai, $s, $d) = split "\t", $_, 4;
+	chomp; my ($oid, $full, $ai, $s, $d) = split "\t", $_, 5;
 
 	# for some reason, git-diff-tree(1) uses the word
 	# "recurse" instead of "recursive" or "recursion"
@@ -341,22 +358,25 @@ while (<$revh>) {
 
 	next unless $interesting;
 	print for (
-		# nobody really needs to see this
-		# $h->tag ('span', { class => 'oid' }, $oid),
-		# ' ',
+		'[',
+		$h->tag ('a', { class => 'oid',
+			href => "https://github.com/rapidcow/neocities/commit/$full" },
+			$oid),
+		']',
+		' ',
 		$h->tag ('em', { class => 'date' }, $ai),
 		"  ",
 		$h->tag ('strong', { class => 'subject' }, $h->entity_encode
-			( text_wrap 72, 27, 0, $s )),
+			( text_wrap 72, 30 + length $oid, 0, $s )),
 		# $htmlify->html ($d),
 		"\n",
 		# this is a nasty trick to suppress the "undefined ..."
 		# warning when there is no diffstat that we can remove
 		# once we're done testing and focus on just the
 		# interesting commits :)
-		pipe_head($Git->new->set('diff', '--shortstat', $oid . '^1', $oid,
+		(pipe_head($Git->new->set('diff', '--shortstat', $oid . '^1', $oid,
 			'--', qw( site more template temple include share ))->dup("</dev/null"))
-		// ''
+		// '')
 			=~ s/([+])/@{[$h->tag ('span', { class => 'add' }, $1)]}/r
 			=~ s/([-])/@{[$h->tag ('span', { class => 'del' }, $1)]}/r,
 		"\n",
@@ -376,6 +396,7 @@ my $temple = Template->new({
 		to_root => [ \&to_root, 1 ],
 		as_link => [ \&as_link, 1 ],
 		json => \&to_json,
+		reflow => \&reflow,
 		css => sub {
 			# for use inside a quoted CSS string: hex-escape all
 			# but plain URL characters (quotes, backslashes and

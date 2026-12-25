@@ -44,3 +44,14 @@ h1, h2 { text-align: center; }
 ul { list-style: none; margin: 0; padding: 0; }
 li { padding-left: 2ch; text-indent: -2ch; }
 li::before { content: "\2022"; display: inline-block; width: 2ch; text-indent: 0; }
+/* home page: only the ASCII art stays preformatted */
+.home pre, .home p { margin: 0; }
+.home pre { overflow-x: auto; }
+.home .prompt { margin-top: 1.1em; }
+.sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(30ch, 1fr)); padding-left: 6ch; }
+.sitemap > div { padding-left: 2ch; text-indent: -2ch; }
+.sitemap p { max-width: 24ch; text-indent: 0; }
+.home .epilog { padding-left: 6ch; }
+/* about page: flowing text between the two ASCII rules */
+.about pre { margin: 0; overflow: hidden; }
+.about h1, .about p { margin: 1.1em 0; }

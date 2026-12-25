@@ -6,3 +6,8 @@
 .subject { color: var(--rgb-hi-7); }
 .add { color: var(--rgb-2); }
 .del { color: var(--rgb-1); }
+/* commit links: same yellow as %h in the terminal */
+a.oid { color: var(--rgb-3); }
+/* news index: flowing text instead of one big <pre> */
+.news h1, .news h2 { margin: 1.1em 0; }
+.news p, .news ul { margin: 1.1em 0 1.1em 2ch; }
