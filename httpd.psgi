@@ -220,7 +220,7 @@ sub main ($env) {
 
     my ($fh, $type);
     if ($isdir) {
-        # try ${uri}index.html (the trailing slash must be there!)
+        # try $uri/index.html (page)
         {
             my $cleanpath = "${cleanpath}index.html";
             my $file = file_path($base_dir, $cleanpath);
@@ -236,7 +236,7 @@ sub main ($env) {
                     : file_response($env, $fh);
             }
         }
-        # try $uri/
+        # try $uri/ (listing)
         my $file = dir_path($base_dir, $cleanpath);
         if (-d $file) {
             if (-r _) {
@@ -257,9 +257,7 @@ sub main ($env) {
         return die_errno_1($env, HTTP_NOT_FOUND, $path);
     }
 
-    # try $uri.html (doing this first because if
-    # $uri is a directory, this goes to dir/.html
-    # (which most certainly does not exist))
+    # try $uri.html
     {
         my $cleanpath = "${cleanpath}.html";
         my $file = file_path($base_dir, $cleanpath);
