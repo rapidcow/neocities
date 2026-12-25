@@ -51,7 +51,7 @@ li::before { content: "\2022"; display: inline-block; width: 2ch; text-indent: 0
 .sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(30ch, 1fr)); padding-left: 6ch; }
 .sitemap > div { padding-left: 2ch; text-indent: -2ch; }
 .sitemap p { max-width: 24ch; text-indent: 0; }
-.home .epilog { padding-left: 6ch; }
+.home .epilog { text-align: center; }
 /* about page: flowing text between the two ASCII rules */
 .about pre { margin: 0; overflow: hidden; }
 .about h1, .about p { margin: 1.1em 0; }
