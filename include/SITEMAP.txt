@@ -1,9 +1,9 @@
 <div class="sitemap">
   <div><strong>*</strong> <a href="[% locate('about.html') | xml %]">What is this place</a>?
     <p>[% FILTER html %](What people normally call an ``about'' page)[% END %]</p></div>
-  <div># <a href="[% locate('news/index.html') | xml %]">What's cooking</a>?
+  <div><strong>*</strong> <a href="[% locate('news/index.html') | xml %]">What's cooking</a>?
     <p>[% FILTER html %](Change log & time machine)[% END %]</p></div>
-  <div># <a href="[% locate('links.html') | xml %]">Some goodies I like</a>
+  <div><strong>*</strong> <a href="[% locate('links.html') | xml %]">Some goodies I like</a>
     <p>[% FILTER html %](Link dump & inspirations)[% END %]</p></div>
   <div># Notes and philosophy
     <p>(Mental powerhouse)</p></div>
