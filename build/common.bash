@@ -37,6 +37,7 @@ package () {
 	# because the latter can be (unnecessarily) off
 	find "$dir" -print0 | LC_COLLATE=C sort -z |
 	$GNU_TAR cvvf - --no-recursion --null --files-from=- \
+		--mode='u+rwX,go+rX,go-w' \
 		--mtime=@$commitdate --owner="$owner" --group="$group" |
 	$GNU_GZIP -n > "$out"
 }
