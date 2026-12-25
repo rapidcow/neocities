@@ -213,6 +213,7 @@ sub static
 {
 	my $me = 'static';
 	my $cs = RdKw::I18N::CodeSets->locale;
+	(my $path = $location) =~ s/\A\///;
 	my $shutup = 1;
 	@_ == 1 or die Template::Exception->new(
 		usage => "[% $me(FILE) %]");
@@ -243,7 +244,7 @@ sub static
 		} else {
 			my $v = version($s_file);
 			$s_path = file2uri($s_name);
-			$out = locate($SITE_URL, $BASE_URL, $location,
+			$out = locate($SITE_URL, $BASE_URL, $path,
 				$s_home . $s_path);
 			$out .= "?v=$v";
 		}
@@ -359,7 +360,7 @@ my $temple = Template->new({
 $temple->process($file, {
 	location => $location,
 	# the more modern alias of location
-	path => $location,
+	path => do { (my $path = $location) =~ s/\A\///; $path; },
 	D => $D,
 	archive_dist => \&archive_dist,
 	archive_hash => \&archive_hash,
