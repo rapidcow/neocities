@@ -1,0 +1,4 @@
+[% MACRO crumb(url, label) BLOCK -%]
+<a href="[% locate(url) | xml %]"[% IF path == url %] aria-current="page"[% END %]>[% label %]</a>
+[%- END -%]
+]--[[% crumb('index.html', 'Home') %]]---[[% crumb('about.html', 'About') %]]---[[% crumb('links.html', 'Links') %]]------------------------------------------[

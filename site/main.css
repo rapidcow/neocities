@@ -55,3 +55,6 @@ li::before { content: "\2022"; display: inline-block; width: 2ch; text-indent: 0
 /* about page: flowing text between the two ASCII rules */
 .about pre { margin: 0; overflow: hidden; }
 .about h1, .about p { margin: 1.1em 0; }
+/* breadcrumbs: the current page looks disabled */
+.navbar { overflow: hidden; }
+a[aria-current="page"] { color: inherit; text-decoration: none; cursor: default; }

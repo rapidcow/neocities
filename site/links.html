@@ -3,6 +3,7 @@
  # :------- 8< -------:
  # HAVE: ${a}/links.html
  # NEED: ${tem}/base/head.html
+ # NEED: ${inc}/NAVBAR.txt
  # JUST-NEED: ${B}/${b}/ansi.css
  # JUST-NEED: ${B}/${b}/main.css
 -%]
@@ -14,8 +15,7 @@
   <link rel="stylesheet" type="text/css" href="[% static('main.css') | xml %]">
 [% END -%]
 <body>
-  <main><pre>[%-%]
-]--[<a href="[% locate('index.html') | xml %]">Home</a>]---[<a href="[% locate('about.html') | xml %]">About</a>]---[<a>Links</a>]---------------------------[
+  <main><pre class="navbar">[% INCLUDE NAVBAR.txt -%]
 </pre>
     <h1>Links</h1>
     <p>things I like in no particular order</p>

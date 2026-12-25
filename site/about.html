@@ -5,6 +5,7 @@
  # JUST-NEED: ${B}/${b}/ansi.css
  # JUST-NEED: ${B}/${b}/main.css
  # NEED: ${tem}/base/head.html
+ # NEED: ${inc}/NAVBAR.txt
 -%]
 <html lang="en">
 [% WRAPPER base/head.html
@@ -15,7 +16,8 @@
 [% END -%]
 <body>
 <main class="about">
-<pre>]--[<a href="[% locate('index.html') | xml %]">Home</a>]---[<a>About</a>]---[<a href="[% locate('links.html') | xml %]">Links</a>]---------------------------[</pre>
+<pre class="navbar">[% INCLUDE NAVBAR.txt -%]
+</pre>
 
 <h1><strong>&gt;&gt;&gt; About <span class="setaf-1">rapidcow</span>@<span class="setaf-3">neocities</span>! &lt;&lt;&lt;</strong></h1>
 
@@ -78,7 +80,7 @@ expression that characterized the starry old web.</p>
 <p>And even if this isn't and might never be anything
 like that, I'm glad to at least talk about it.</p>
 
-<pre>=========================================================</pre>
+<pre>========================================================================</pre>
 </main>
 </body>
 </html>
