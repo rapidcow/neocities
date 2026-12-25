@@ -30,4 +30,4 @@ ${b}/vendor/oldschool-pc-fonts/Web437_IBM_VGA_8x16.woff: JUST:${a}/${.TARGET}
 
 ${b}/archive/site/2024-11-09.patch: ${a}
 	cd -- ${A:Q} && git format-patch NEOCITIES..2024-11-09 \
-		--stdout > ${B:Q}/${b:Q}/${@:Q}
+		--no-signature --stdout > ${B:Q}/${b:Q}/${@:Q}
