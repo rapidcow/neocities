@@ -1,5 +1,5 @@
---- configure.new	2026-12-10 12:31:24
-+++ configure	2026-12-10 12:31:24
+--- configure.new	2026-12-25 05:09:38
++++ configure	2026-12-25 05:09:38
 @@ -16,6 +16,10 @@
  use File::Spec;
  use Getopt::Long qw( GetOptions );
@@ -11,9 +11,9 @@
  sub status { $! = 0; $? = shift; @_; }
  
  # Bootstrap code.
-@@ -203,10 +207,10 @@
- 	[ '-DR', N__('Transformation rules, from current directory'), $Dd{R} ],
- 	[ '-DF', N__('Manifest, from current directory'), $Dd{F} ],
+@@ -205,10 +209,10 @@
+ 	[ '-DR', N__('Makefile, from the project root'), $Dd{R} ],
+ 	[ '-DF', N__('Manifest, from the project root'), $Dd{F} ],
  	[ '-De', N__('Directory marker'), $Dd{e} ],
 -	[ "-Dclean", "", $Dd{clean} ],
 -	[ "-Dinc", "", $Dd{inc} ],
