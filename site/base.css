@@ -1,4 +1,8 @@
 @charset "UTF-8";
+/*
+ *! HAVE: ${a}/base.css
+ *! JUST-NEED: ${B}/${b}/vendor/oldschool-pc-fonts/Web437_IBM_VGA_8x16.woff
+ */
 /* load the VGA font (the neocities-approved way?)
  * https://goblin-heart.net/sadgrl/learn/articles/custom-fonts
  * Okay i just realized this too....
@@ -10,7 +14,7 @@
    * read the vendor/oldschool-pc-fonts/ directory
    * (also in the Git source repository under share/)
    */
-  src: url("vendor/oldschool-pc-fonts/Web437_IBM_VGA_8x16.woff") format("woff");
+  src: url("[% static('vendor/oldschool-pc-fonts/Web437_IBM_VGA_8x16.woff') | css %]") format("woff");
   font-weight: 400;
 }
 /* reset html defaults */

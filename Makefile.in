@@ -1,3 +1,4 @@
+${b}/base.css \
 ${b}/index.html \
 ${b}/about.html \
 ${b}/links.html \
@@ -16,7 +17,6 @@ ${b}/vendor/oldschool-pc-fonts/index.html \
 	${^X} ${perl5opt} render -B ${B:Q} -b ${b:Q} \
 		-- ${.IMPSRC:Q} > ${B:Q}/${b:Q}/${.TARGET:Q}
 
-${b}/base.css \
 ${b}/main.css \
 ${b}/ansi.css \
 ${b}/news.css \

@@ -376,6 +376,12 @@ my $temple = Template->new({
 		to_root => [ \&to_root, 1 ],
 		as_link => [ \&as_link, 1 ],
 		json => \&to_json,
+		css => sub {
+			# snip from Google.com AI
+			my $text = shift;
+			$text =~ s/([^\w\s-])/sprintf("\\%X ", ord($1))/ge;
+			return $text;
+		},
 	},
 }) || die $Template::ERROR, "\n";
 
