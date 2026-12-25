@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+set -euEo pipefail
+source build/common.bash
+
+2>&1 echo "building site version 2026-12-25 at $tmp"
+cd "$tmp"
+git config --bool advice.detachedHead false
+
+eval $(perl -Mlocal::lib=local)
+myperl="$(command -v perl)"
+mycpan="$(command -v cpanm)"
+echo "my perl is '$myperl'"
+echo "my cpanm is '$mycpan'"
+"$mycpan" --installdeps .
+
+# under $tmp so that it gets cleaned up with the rest
+fetch_git "${tmp}/ext/Algo-BSearch" "$ALGO_BSEARCH_CURRENT" "${ALGO_BSEARCH_MIRRORS[@]}"
+fetch_git "${tmp}/ext/IPC-Unix" "$IPC_UNIX_CURRENT" "${IPC_UNIX_MIRRORS[@]}"
+
+fetch_git "${tmp}/tmp/siteconf" "$SITECONF_CURRENT" "${SITECONF_MIRRORS[@]}"
+for m in codesets textdomain gengenlib template-provider genlib siteconf
+do (
+	cd "${tmp}/tmp/siteconf/${m}"
+	"$myperl" Makefile.PL
+	"$GNU_MAKE"
+	"$GNU_MAKE" test
+	"$GNU_MAKE" install
+) done
+rm -rf "${tmp}/tmp"
+
+myscnf="$(command -v siteconf)"
+echo "my siteconf is '$myscnf'"
+"$myperl" configure -D! -O!
+"$myscnf" -g -A -G gmake
+
+"$GNU_MAKE"
+find public -name .ok -delete
+
+# We don't have a tag yet, so piggy-back on 2025-02-02...
+package -g root:0 2025-02-02 public "$target"

@@ -150,6 +150,33 @@ ALGO_BSEARCH_MIRRORS=(
 	https://gitee.com/rapidcow/p5-Algo-BSearch.git
 )
 
+IPC_UNIX_CURRENT=e7e274a7711d3d07c6273be6673ca4ceb1420354
+IPC_UNIX_MIRRORS=(
+	https://git.rapidcow.org/pub/lib/perl5/IPC-Unix.git
+# Popular guys
+	https://github.com/rapidcow/p5-IPC-Unix.git
+	https://gitlab.com/rapidcow/p5-IPC-Unix.git
+# Less popular guys
+	https://bitbucket.org/rapidcow/p5-IPC-Unix.git
+# China
+	https://gitcode.com/rapidcow/p5-IPC-Unix.git
+	https://gitee.com/rapidcow/p5-IPC-Unix.git
+)
+
+SITECONF_CURRENT=b109528596d71b932b834053c41d070ff1b6ea48
+SITECONF_MIRRORS=(
+	https://git.rapidcow.org/pub/project/siteconf.git
+# Popular guys
+	https://github.com/rapidcow/siteconf.git
+	https://gitlab.com/rapidcow/siteconf.git
+# Less popular guys
+	https://tangled.org/did:plc:6if5z72txm3izpjqn5i6om5n/siteconf.git
+	https://bitbucket.org/rapidcow/siteconf.git
+# China
+	https://gitcode.com/rapidcow/siteconf.git
+	https://gitee.com/rapidcow/siteconf.git
+)
+
 # we should be in my/site/neocities/build
 TREE_ROOT="$(realpath "$(dirname ${BASH_SOURCE[0]})"/../../../..)/"
 
