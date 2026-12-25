@@ -14,7 +14,7 @@ ${b}/vendor/oldschool-pc-fonts/index.html \
 # So this is just explicit... unnecessarily so but
 	# i think it fits for illustrative purposes.
 		${a}/${.TARGET} ${A}/render
-	${^X} ${perl5opt} render -B ${B:Q} -b ${b:Q} \
+	cd -- ${A:Q} && ${^X} ${perl5opt} render -B ${B:Q} -b ${b:Q} \
 		-- ${.IMPSRC:Q} > ${B:Q}/${b:Q}/${.TARGET:Q}
 
 ${b}/main.css \
@@ -29,4 +29,5 @@ ${b}/vendor/oldschool-pc-fonts/Web437_IBM_VGA_8x16.woff: JUST:${a}/${.TARGET}
 	cd -- ${A:Q} && cp -- ${a:Q}/${.IMPSRC:Q} ${B:Q}/${b:Q}/${.TARGET:Q}
 
 ${b}/archive/site/2024-11-09.patch: ${a}
-	git format-patch NEOCITIES..2024-11-09 --stdout > ${B:Q}/${b:Q}/${@:Q}
+	cd -- ${A:Q} && git format-patch NEOCITIES..2024-11-09 \
+		--stdout > ${B:Q}/${b:Q}/${@:Q}
