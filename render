@@ -377,9 +377,11 @@ my $temple = Template->new({
 		as_link => [ \&as_link, 1 ],
 		json => \&to_json,
 		css => sub {
-			# snip from Google.com AI
+			# for use inside a quoted CSS string: hex-escape all
+			# but plain URL characters (quotes, backslashes and
+			# line breaks are what could end the string early)
 			my $text = shift;
-			$text =~ s/([^\w\s-])/sprintf("\\%X ", ord($1))/ge;
+			$text =~ s{([^A-Za-z0-9 _.~/?=:-])}{sprintf("\\%X ", ord($1))}ge;
 			return $text;
 		},
 	},
