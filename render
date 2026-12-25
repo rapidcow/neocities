@@ -268,7 +268,6 @@ sub static
 			$out = RdKw::WwW::GenLib::locate(
 				$SITE_URL, $BASE_URL, $path,
 				$s_home . $s_path);
-			$out = rewrite($out);
 			$out .= "?v=$v";
 		}
 		1;
