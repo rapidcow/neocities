@@ -220,7 +220,7 @@ sub main ($env) {
 
     my ($fh, $type);
     if ($isdir) {
-        # try $uri/index.html
+        # try ${uri}index.html (the trailing slash must be there!)
         {
             my $cleanpath = "${cleanpath}index.html";
             my $file = file_path($base_dir, $cleanpath);
@@ -255,6 +255,25 @@ sub main ($env) {
         }
         warn "open(@{[quote($cleanpath)]}): $!";
         return die_errno_1($env, HTTP_NOT_FOUND, $path);
+    }
+
+    # try $uri.html (doing this first because if
+    # $uri is a directory, this goes to dir/.html
+    # (which most certainly does not exist))
+    {
+        my $cleanpath = "${cleanpath}.html";
+        my $file = file_path($base_dir, $cleanpath);
+        unless (defined $file) {
+            warn "URI not translatable to $^O: ",
+                quote($cleanpath);
+            $! = ENOENT;
+            return die_errno_1($env, HTTP_NOT_FOUND, $path);
+        }
+        if (open_for_read($fh, $file)) {
+            return $path ne $cleanpath
+                ? redirect($env, HTTP_FOUND, $cleanpath)
+                : file_response($env, $fh);
+        }
     }
 
     my $file = file_path($base_dir, $cleanpath);
