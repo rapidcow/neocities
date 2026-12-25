@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 [%# vim:set ft=tt2html:
  # :------- 8< -------:
  # HAVE: ${a}/news/2025-01-03.html
@@ -7,10 +8,10 @@
  # NEED: ${tem}/base/head.html
  # NEED: ${inc}/NEWS/2025-01-03.txt
 -%]
-<!DOCTYPE html>
-[% SET title = "refs/tags/2025-01-03" -%]
 <html lang="en">
-[% WRAPPER base/head.html %]
+[% WRAPPER base/head.html
+  title = "refs/tags/2025-01-03"
+-%]
   <link rel="stylesheet" type="text/css" href="[% static('ansi.css') | xml %]">
   <link rel="stylesheet" type="text/css" href="[% static('main.css') | xml %]">
   <link rel="stylesheet" type="text/css" href="[% static('news.css') | xml %]">
