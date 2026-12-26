@@ -1,5 +1,5 @@
---- configure.new	2026-12-25 22:53:00
-+++ configure	2026-12-25 23:23:38
+--- configure.new	2026-12-25 23:30:34
++++ configure	2026-12-25 23:33:17
 @@ -16,6 +16,10 @@
  use File::Spec;
  use Getopt::Long qw( GetOptions );
@@ -37,14 +37,13 @@
  );
  our @OHELP = (
  	[ "-Owww.base_url", N__("Host-relative base URL"), $Od{"www/base_url"} ],
-@@ -436,7 +442,60 @@
- $D{e} =~ m!/! and die status 0, $cs->tagmsg(E => $cs->diag(__(
+@@ -437,6 +443,61 @@
  	'${%s} may not contain a directory component.'), 'e'));
  preset_finish(\%D, \%O) if defined &preset_finish;
-+
+ 
 +PROBE: for ($D{'bin/vnu'}) {
 +	defined and last PROBE;
- 
++
 +	if (my $cmd = which('vnu')) {
 +		$_ = $cmd;
 +		warn $cs->diag("Using vnu %q\n", $_);
@@ -67,7 +66,9 @@
 +	defined and last PROBE;
 +
 +	TRY: foreach my $python (qw( 𝜋thon python python3 py3 )) {
-+		my $exe = $cs->to_argv($python) or next TRY;
++		# The python 3.14 easter egg is known
++		# to break certain locales/code pages.
++		my $exe = eval { $cs->to_argv($python) } or next TRY;
 +		if (my $cmd = which($exe) &&
 +			# This *is* python 3, right?
 +			system($exe, '-c', <<CODE

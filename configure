@@ -468,7 +468,9 @@ PROBE: for ($D{'bin/py3'}) {
 	defined and last PROBE;
 
 	TRY: foreach my $python (qw( 𝜋thon python python3 py3 )) {
-		my $exe = $cs->to_argv($python) or next TRY;
+		# The python 3.14 easter egg is known
+		# to break certain locales/code pages.
+		my $exe = eval { $cs->to_argv($python) } or next TRY;
 		if (my $cmd = which($exe) &&
 			# This *is* python 3, right?
 			system($exe, '-c', <<CODE
