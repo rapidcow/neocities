@@ -7,9 +7,13 @@ use Test::More;  # (deferred)
 use RdKw::I18N::CodeSets;
 use RdKw::WwW::GenGenLib qw(read_manifest);
 
+use FindBin;
 my ($cs, $mf);
 BEGIN {
 	$cs = RdKw::I18N::CodeSets->locale;
+	require File::Spec->catfile($FindBin::Bin, split '/', 'lib/init.pl');
+	init_io($cs);
+
 	$mf = read_manifest(undef, 'MY/MANIFEST');
 	plan tests => scalar $mf->needed;
 }

@@ -14,21 +14,18 @@ use URI::Escape qw( uri_escape_utf8 );
 use RdKw::WwW::GenGenLib qw( load_vars load_opts read_manifest );
 use RdKw::WwW::GenLib qw( parse_base file2uri uri2file );
 
+use FindBin;
 my ($cs, $mf, @html);
 BEGIN {
 	$cs = RdKw::I18N::CodeSets->locale;
+	require File::Spec->catfile($FindBin::Bin, split '/', 'lib/init.pl');
+	init_io($cs);
+
 	$mf = read_manifest(undef, 'MY/MANIFEST');
 	eval { require HTML::Parser; 1; }
 		or plan skip_all => "missing HTML::Parser";
 	plan tests => scalar(@html = grep { /\.html$/ } $mf->needed)
 		+ 1;  # monolithic (see the end)
-}
-
-# Test::More has its own copies of STDOUT and STDERR
-{
-	my $tb = Test::More->builder;
-	binmode $tb->output, ':encoding(' . $cs->encoding('stdout') . ')';
-	binmode $tb->failure_output, ':encoding(' . $cs->encoding('stderr') . ')';
 }
 
 my %D = load_vars('.', pick => [qw( b )]);

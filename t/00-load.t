@@ -10,7 +10,10 @@ use IPC::Open2;
 use RdKw::WwW::GenGenLib qw( load_vars load_opts read_manifest );
 use RdKw::WwW::GenLib qw( parse_base );
 
-my $cs = RdKw::I18N::CodeSets->locale;
+use FindBin;
+BEGIN { require File::Spec->catfile($FindBin::Bin, split '/', 'lib/init.pl'); }
+init_io( my $cs = RdKw::I18N::CodeSets->locale );
+
 my (%D, %O);
 ok eval {
 	%D = load_vars('.', pick => [qw( b bin/vnu bin/py3 )]);

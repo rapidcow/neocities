@@ -15,13 +15,9 @@ use RdKw::I18N::CodeSets;
 use RdKw::WwW::GenGenLib qw( load_vars read_manifest );
 use URI;
 
-my $cs = RdKw::I18N::CodeSets->locale;
-# Test::More has its own copies of STDOUT and STDERR
-{
-	my $tb = Test::More->builder;
-	binmode $tb->output, ':raw:encoding(' . $cs->encoding('stdout') . ')';
-	binmode $tb->failure_output, ':raw:encoding(' . $cs->encoding('stderr') . ')';
-}
+use FindBin;
+BEGIN { require File::Spec->catfile($FindBin::Bin, split '/', 'lib/init.pl'); }
+init_io( my $cs = RdKw::I18N::CodeSets->locale );
 
 my %D = load_vars('.', pick => [qw( b bin/vnu )], nullable => ['bin/vnu']);
 defined $D{'bin/vnu'} && length $D{'bin/vnu'}

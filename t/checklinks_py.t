@@ -11,7 +11,10 @@ use File::Spec;
 use RdKw::I18N::CodeSets;
 use RdKw::WwW::GenGenLib qw( load_vars );
 
-my $cs = RdKw::I18N::CodeSets->locale;
+use FindBin;
+BEGIN { require File::Spec->catfile($FindBin::Bin, split '/', 'lib/init.pl'); }
+init_io( my $cs = RdKw::I18N::CodeSets->locale );
+
 my %D = load_vars('.', pick => [qw( bin/py3 )], nullable => 1);
 defined $D{'bin/py3'} && length $D{'bin/py3'}
 	or plan skip_all => "no python";
