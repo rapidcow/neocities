@@ -5,6 +5,7 @@
  # JUST-NEED: ${B}/${b}/ansi.css
  # JUST-NEED: ${B}/${b}/main.css
  # JUST-NEED: ${B}/${b}/news.css
+ # JUST-NEED: ${B}/${b}/archive/site/2024-11-09.patch.txt
  # NEED: ${tem}/base/head.html
  # NEED: ${inc}/NEWS/2024-11-09.txt
 -%]
@@ -32,7 +33,7 @@
    silence trailing whitespace complaint with <strong>--whitespace=nowarn</strong>.)
 </pre>
 <pre style="overflow-x:scroll;">[%#-%]
-$ <strong>git</strong> diff -p <strong class="setaf-11">NEOCITIES</strong>..2024-11-09 | <strong>tee</strong> <a href="[% location | to_root %]archive/site/2024-11-09.patch">2024-11-09.patch</a>
+$ <strong>git</strong> diff -p <strong class="setaf-11">NEOCITIES</strong>..2024-11-09 | <strong>tee</strong> <a href="[% static('archive/site/2024-11-09.patch.txt') %]">2024-11-09.patch</a>
 diff --git a/site/index.html b/site/index.html
 index <abbr title="0d2b1d2ccdd5c3ef3ae47776eeb0f463e1fae5b5">0d2b1d2</abbr>..<abbr title="8e950be0c81997538dac1c4556a7e36e4e6ce7f0">8e950be</abbr> 100644
 <span class="del">---</span> a/site/index.html

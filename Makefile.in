@@ -28,6 +28,6 @@ ${b}/robots.txt \
 ${b}/vendor/oldschool-pc-fonts/Web437_IBM_VGA_8x16.woff: JUST:${a}/${.TARGET}
 	cd -- ${A:Q} && cp -- ${a:Q}/${.IMPSRC:Q} ${B:Q}/${b:Q}/${.TARGET:Q}
 
-${b}/archive/site/2024-11-09.patch: ${a}
+${b}/archive/site/2024-11-09.patch.txt: ${a}
 	cd -- ${A:Q} && git format-patch NEOCITIES..2024-11-09 \
 		--no-signature --stdout > ${B:Q}/${b:Q}/${@:Q}
