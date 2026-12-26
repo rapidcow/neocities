@@ -38,4 +38,4 @@ echo "my siteconf is '$myscnf'"
 find public -name .ok -delete
 
 # We don't have a tag yet, so piggy-back on 2025-02-02...
-package -g root:0 2025-02-02 public "$target"
+package -g root:0 2026-12-25 public "$target"
