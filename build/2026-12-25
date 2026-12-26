@@ -31,7 +31,7 @@ rm -rf "${tmp}/tmp"
 
 myscnf="$(command -v siteconf)"
 echo "my siteconf is '$myscnf'"
-"$myperl" configure -D! -O!
+"$myperl" configure -D! -O! -Dbin.vnu= -Dbin.py3=
 "$myscnf" -g -A -G gmake
 
 "$GNU_MAKE"
