@@ -2,13 +2,17 @@
 # t/neocities.t - Neocities.org policy check
 use strict;
 use warnings;
-use Test::More tests => 1;
+use Test::More;  # (deferred)
 
-use List::Util qw(all);
 use RdKw::I18N::CodeSets;
 use RdKw::WwW::GenGenLib qw(read_manifest);
 
-my $cs = RdKw::I18N::CodeSets->locale;
+my ($cs, $mf);
+BEGIN {
+	$cs = RdKw::I18N::CodeSets->locale;
+	$mf = read_manifest(undef, 'MY/MANIFEST');
+	plan tests => scalar $mf->needed;
+}
 
 sub strip
 {
@@ -109,15 +113,14 @@ my $mimeok_regexp = '(?:'
 . ')\z';
 my $mimeok = qr/$mimeok_regexp/;
 
-my $mf = read_manifest(undef, 'MY/MANIFEST');
-unless (ok +(all { /$mimeok/ } $mf->needed), 'mime ok') {
-	foreach (sort { lexcmp($a, $b) } $mf->needed) {
+for (sort { lexcmp($a, $b) } $mf->needed) {
+	unless (ok /$mimeok/, 'mime ok') {
 		next if /$mimeok/;
 		my $dot = rindex($_, '.');
 		if ($dot == -1) {
-			diag $cs->diag("\t%Q: missing file extension", $_);
+			diag $cs->diag("\t%#Q: missing file extension", $_);
 		} else {
-			diag $cs->diag("\t%Q: bad file extension: %#Q",
+			diag $cs->diag("\t%#Q: bad file extension: %#Q",
 				$_, substr($_, $dot));
 		}
 	}
