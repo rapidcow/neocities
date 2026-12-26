@@ -20,12 +20,20 @@ my $t = dirname(__FILE__);
 
 # This prints nothing if all is well.
 open my $fh, '-|', $python, File::Spec->catfile($t, 'lib', 'check_tap.py')
-	or plan skip_all => "cannot run python: $!";
-chomp (my $error = <$fh> // '');
+	or die $cs->diag("cannot run python: %m\n");
+chomp (my $oops = <$fh> // '');
 close $fh;
-$? == 0 && $error eq ''
-	or plan skip_all => $error || "check_tap.py failed";
+if ($? == 0) {
+	plan skip_all => $oops if $oops ne '';
+} else {
+	die "cannot run python (wstat $?"
+	. ($? >> 8 ? " estat " . ($? >> 8) : "")
+	. ($? & 127 ? " signal " . ($? & 127) : "")
+	. ($? & 128 ? 'YES' : 'NO')
+	. "\n";
+}
 
 # The rest of the TAP is Python's.
 my @cmd = ($python, File::Spec->catfile($t, 'checklinks.py'));
-exec { $cmd[0] } @cmd or BAIL_OUT("exec: $!");
+exec { $cmd[0] } @cmd;
+die $cs->diag("exec: %m\n");
