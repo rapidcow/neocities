@@ -117,10 +117,11 @@ for (sort { lexcmp($a, $b) } $mf->needed) {
 	unless (ok /$mimeok/, 'mime ok') {
 		next if /$mimeok/;
 		my $dot = rindex($_, '.');
+		my $PS4 = ' ' x 4;
 		if ($dot == -1) {
-			diag $cs->diag("\t%#Q: missing file extension", $_);
+			diag $cs->diag("${PS4}%#Q: missing file extension", $_);
 		} else {
-			diag $cs->diag("\t%#Q: bad file extension: %#Q",
+			diag $cs->diag("${PS4}%#Q: bad file extension: %#Q",
 				$_, substr($_, $dot));
 		}
 	}
