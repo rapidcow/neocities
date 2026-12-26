@@ -1,0 +1,3 @@
+#!perl
+# t/checklinks_py.t - link check with Python
+...

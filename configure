@@ -2,7 +2,7 @@
 #
 # configure -- written by `siteconf -i' version 0.03_00.
 #
-# options: -Sa=site -Sb=public -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MFile::Which -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib' -Dt.vnu=vnu -DA@ -Db@ -Dt@
+# options: -Sa=site -Sb=public -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MFile::Which -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib' -DA@ -Db@ -Dbin@
 #
 
 use utf8;
@@ -157,6 +157,8 @@ BEGIN {
 	}
 }
 
+use File::Which;
+
 # Quotes for POSIX shell (/bin/sh).
 # Ported from SiteConf.pm.
 sub shell_quote
@@ -183,11 +185,12 @@ our %Dd = (
 	R => "Makefile.in",
 	a => "site",
 	b => "public",
+	"bin/py3" => undef,
+	"bin/vnu" => undef,
 	c => "temp",
 	e => ".ok",
 	inc => "include",
 	perl5opt => "-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib",
-	"t/vnu" => "vnu",
 	tem => "template",
 );
 our %Od = (
@@ -197,7 +200,7 @@ our %Od = (
 our %DK = (
 	A => 1,
 	b => 1,
-	t => 1,
+	bin => 1,
 );
 our %OK = ();
 
@@ -213,9 +216,10 @@ our @DHELP = (
 	[ '-DR', N__('Makefile, from the project root'), $Dd{R} ],
 	[ '-DF', N__('Manifest, from the project root'), $Dd{F} ],
 	[ '-De', N__('Directory marker'), $Dd{e} ],
+	[ "-Dbin.py3", "Python 3", $Dd{"bin/py3"} ],
+	[ "-Dbin.vnu", "W3C Validator Nu", $Dd{"bin/vnu"} ],
 	[ "-Dinc", "Include directory", $Dd{inc} ],
 	[ "-Dperl5opt", "Perl interpreter flags", $Dd{perl5opt} ],
-	[ "-Dt.vnu", "Validator Nu", $Dd{"t/vnu"} ],
 	[ "-Dtem", "Template directory", $Dd{tem} ],
 );
 our @OHELP = (
@@ -438,6 +442,59 @@ foreach my $k (qw( b c )) {
 $D{e} =~ m!/! and die status 0, $cs->tagmsg(E => $cs->diag(__(
 	'${%s} may not contain a directory component.'), 'e'));
 preset_finish(\%D, \%O) if defined &preset_finish;
+
+PROBE: for ($D{'bin/vnu'}) {
+	defined and last PROBE;
+
+	if (my $cmd = which('vnu')) {
+		$_ = $cmd;
+		warn $cs->diag("Using vnu %q\n", $_);
+		last PROBE;
+	}
+
+	warn "W: no vnu found; disabling -Dbin.vnu...\n";
+	$_ = q[];
+}
+
+sub pipe_readline
+{
+	open my $fh, '-|', @_ or return;
+	my $line = <$fh>;
+	close $fh;
+	return $line;
+}
+
+PROBE: for ($D{'bin/py3'}) {
+	defined and last PROBE;
+
+	TRY: foreach my $python (qw( 𝜋thon python python3 py3 )) {
+		my $exe = $cs->to_argv($python) or next TRY;
+		if (my $cmd = which($exe) &&
+			# This *is* python 3, right?
+			system($exe, '-c', <<CODE
+import sys
+sys.exit(0 if sys.version_info >= (3,) else 1)
+CODE
+			) == 0 &&
+			# may be a pyenv shim...
+			defined (my $out = pipe_readline($exe, '-c', <<CODE
+import sys
+exe = sys.executable
+stdout = sys.stdout.buffer
+stdout.write(exe.encode("UTF-8"))
+stdout.flush()
+CODE
+			)) && $? == 0)
+		{
+			$_ = Encode::decode('UTF-8', $out);
+			warn $cs->diag("Using python %q\n", $_);
+			last PROBE;
+		}
+	}
+
+	warn "W: no Python 3 found; disabling -Dbin.py3...\n";
+	$_ = q[];
+}
 
 foreach (
 	[ config => 'var', \%d, \%dk, \%D, \%Dk ],
