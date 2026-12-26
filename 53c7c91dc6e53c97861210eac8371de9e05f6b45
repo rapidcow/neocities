@@ -1,0 +1,31 @@
+would you complete the HTML test? (and maybe do it on the python side too; since it only needs html.parser stdlib.)
+
+you would pick up $D{b} and $O{www/*} from MY/var and MY/opt within python; that would reduce perl calls for loading those guys. (if it helps, get lazy and use pathlib ;)
+
+i also think i want a t/validate.t that calls vnu... but i don't know if it wants to see all files at once or something else. :/
+
+--
+
+a bit more note: with what i wanted to achieve in examine_link:
+
+*  ensure it is actually our link: either relative, or origin-relative with a prefix that matches base_url, or absolute with a prefix that matches site_url joined with base_url.
+*  discern solely from the ?v querystring: don't hard-code a list of static file extensions: you can't enumerate all of them (the patch file would otherwise look like an ordinary document to you.)
+*  checklinks_py.t is meant to be an ALTERNATIVE to checklinks.t. it's more of a verification from a different language kind of thing.
+*  the thing we want to check for is that the cache busting is consistent with the SHA1 hash, and that permalinks (in link href rel=canonical) have a consistent site_url / base_url prepended.
+*  check that all links are in REGULAR form (i.e. no redundant slashes, no redundant "." segments, and no ".." when the current web directory is already "/".)
+*  check that, for non-static (i.e. no ?v string) web pages, that the .html suffix is stripped. in the case of index.html, it could be "dir/" or ".." or ".". (don't need to guess whether they came from index.html; i'm just explaining the reason for permitting these paths; and when you see them how you can try REVERSING it to check if the page exists in ${B}/${b})
+
+assume all URIs use IRI. so for a URI path, it should be reversible by stripping away the base_url prefix and converting URI => UTF8 => Unicode path name => fsencode. (or in perl $cs->to_fs. (you can also use CodeSets::Functions::to_fs, but i find $cs->diag to be useful enough... XD))
+
+there is a separate test, which we should add but be a removeable stanza. namely that we are a monolithic site, so links reaching the outside (e.g. with ".." that escapes base_url, or with origin-relative URLs that do not start with base_url.) this is policy for this site specifically; but i guess it could also be a sanity check to see if the origin-relative URIs are truly base_url dependent... (but we don't have to force it: the idea is that we could configure a build in another temp directory, change -Owww.base_url there; then this test would pick up such a case.)
+
+also gate the .html suffix strip to the same regex i put in render; that is, only if the protocol is http/https.
+
+-- (a previous version was using rglob('*.html'), so obviously i had to correct that...)
+
+for finding pages in python though... uhhh, let's do this instead:
+
+*  run `siteconf -B /dev/null -lF MY/MANIFEST -t:NEED -0`, which is equivaent to read_manifest('MY/MANIFEST')->needed.
+*  split null byte and decode utf8
+
+avoid globbing since it can glob stale builds...
