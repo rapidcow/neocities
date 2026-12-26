@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="[% author | xml %]">
 [%# Every path is reversible now, so this conditional is redundant.
-  # (Okay, except for 404 I guess.) -%]
+  # (Okay... except for 404 I guess.) -%]
 [% UNLESS limbo -%]
   <link rel="canonical" type="text/html" href="[% locate('//' _ path) | xml %]">
 [% END -%]
