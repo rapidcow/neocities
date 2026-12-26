@@ -19,8 +19,8 @@ my $cs = RdKw::I18N::CodeSets->locale;
 # Test::More has its own copies of STDOUT and STDERR
 {
 	my $tb = Test::More->builder;
-	binmode $tb->output, ':encoding(' . $cs->encoding('stdout') . ')';
-	binmode $tb->failure_output, ':encoding(' . $cs->encoding('stderr') . ')';
+	binmode $tb->output, ':raw:encoding(' . $cs->encoding('stdout') . ')';
+	binmode $tb->failure_output, ':raw:encoding(' . $cs->encoding('stderr') . ')';
 }
 
 my %D = load_vars('.', pick => [qw( b bin/vnu )], nullable => ['bin/vnu']);
