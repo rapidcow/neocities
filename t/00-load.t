@@ -22,17 +22,16 @@ eval {
 	# siteconf's manifest should not depend on any state.
 	$mf = read_manifest(undef, 'MY/MANIFEST');
 	1;
-}
+} && ok +(all { -e $cs->to_fs(File::Spec->catfile($D{b}, split '/')) }
+	$mf->needed), 'manifest NEEDs ok'
 	or BAIL_OUT($@);
-ok +(all { -e $cs->to_fs(File::Spec->catfile($D{b}, split '/')) }
-	$mf->needed), 'manifest NEEDs ok';
 
 
 ok exists($D{'t/vnu'}) && defined($D{'t/vnu'}), '$D{t/vnu} exists'
 	or BAIL_OUT();
 ok -f File::Spec->catfile(split '/', 'MY/var/t/vnu'), '-Dt.vnu@ exists';
 
-my $vnu = $cs->un_argv($D{'t/vnu'});
+my $vnu = $cs->to_argv($D{'t/vnu'});
 my $null = File::Spec->devnull();
 my $pid = open2(my $fh, my $in, $vnu, '--version');
 close $in;
