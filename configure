@@ -2,7 +2,7 @@
 #
 # configure -- written by `siteconf -i' version 0.03_00.
 #
-# options: -Sa=site -Sb=public -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MFile::Which -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib' -DA@ -Db@ -Dbin@
+# options: -Sa=site -Sb=public -Dinc=include -Dtem=template -Owww.base_url=/ -Owww.site_url=https://rapidcow.neocities.org/ -P web -MRdKw::WwW::GenGenLib=0.0100 -MRdKw::WwW::GenLib=0.0300 -MRdKw::WwW::GenGenLib::Template::Provider -MFile::Which -MHTML::Tiny -MHTML::FromANSI::Tiny -MTemplate -MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix '-Dperl5opt=-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib' -DA@ -Db@ -Dbin@ -Owww@
 #
 
 use utf8;
@@ -202,7 +202,9 @@ our %DK = (
 	b => 1,
 	bin => 1,
 );
-our %OK = ();
+our %OK = (
+	www => 1,
+);
 
 # Help text: [ flag, description, default ]
 # The default may be a plain scalar or a lambda that

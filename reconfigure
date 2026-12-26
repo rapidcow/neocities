@@ -11,7 +11,7 @@ siteconf -if -o configure.new -o render:/dev/null -Sa=site -Sb=public \
 	-MRdKw::Algo::BSearch=0.0044 -MRdKw::IPC::Unix \
 	-Dperl5opt='-Ilib -Iext/Algo-BSearch/lib -Iext/IPC-Unix/lib' \
 	-Dbin.vnu -Dbin.py3 \
-	-DA@ -Db@ -Dbin@
+	-DA@ -Db@ -Dbin@ -Owww@
 set -x
 cp configure.new configure
 patch < configure.patch
